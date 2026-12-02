@@ -174,6 +174,4 @@ For an inventory sale, POST the transaction with inventory_id (integer), quantit
 
 Write amounts are decimal strings; reads return `amount_cents` integers. Inventory writes use `{name,quantity,unit_price}`; unit_price is a decimal string, quantity is an integer, and reads return unit_price_cents.
 
-## Course originality
 
-Written independently with AI assistance. The original SME project was inspected for its stack and finance-tracking concept; source modules, components, and database were not copied. Check your course's rules for reuse and AI disclosure before submission. Course compliance has not been verified.
