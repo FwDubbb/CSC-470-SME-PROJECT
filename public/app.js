@@ -1,4 +1,5 @@
 import { createInventory } from './inventory.js';
+import { createReports } from './reports.js';
 const $ = (id) => document.getElementById(id);
 const form = $('transaction-form');
 const money = (cents) =>
@@ -41,6 +42,7 @@ async function api(path, options = {}) {
     throw new Error(body.error || 'Something went wrong. Please retry.');
   return body;
 }
+const reports = createReports({ api, money });
 const inventory = createInventory({
   api,
   money,
@@ -66,6 +68,7 @@ function syncSaleItems(items) {
   if (items.some((item) => String(item.id) === selected))
     $('sale-item').value = selected;
   updateSaleTotal();
+  if (authenticated) void reports.load();
 }
 function updateSaleTotal() {
   if (!isSale()) return;
@@ -267,6 +270,7 @@ async function refresh() {
   $('previous-page').disabled = page <= 1;
   $('next-page').disabled = page >= pages;
   $('retry').hidden = true;
+  void reports.load();
 }
 async function load() {
   try {
@@ -466,6 +470,8 @@ function setAuthMode(createAccount) {
 }
 function showLogin(text = '') {
   authGeneration++;
+  authenticated = false;
+  reports.clear();
   for (const id of [
     'filter-type',
     'filter-category',

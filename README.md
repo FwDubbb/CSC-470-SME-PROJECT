@@ -4,6 +4,15 @@ Tallyroom is a small class project with separate user accounts with login, incom
 
 Repository: https://github.com/FwDubbb/CSC-470-SME-PROJECT
 
+The **Reports** dashboard shows monthly income versus expenses, an expense-category
+donut, cumulative net cash flow, and a current stock-health snapshot. Use the year
+and month selectors, or click a month in the bar chart, to explore your records.
+Exact monthly figures are also available under **View monthly numbers**. Reports
+include every recorded transaction for the selected year, independently of table
+filters and pagination. Cash flow is not profit or a bank balance; stock value is
+potential sales value at current prices. Low stock means 1–5 units. On small
+screens, swipe the charts horizontally to see all months.
+
 ## Setup
 
 Install **Node.js 24.10 or later**. No third-party packages, database service, or build step are needed.

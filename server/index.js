@@ -16,12 +16,14 @@ import {
 } from './auth.js';
 import { databasePath, lockDatabase } from './storage.js';
 import { filters, summary, listTransactions, csv } from './queries.js';
+import { reports } from './reports.js';
 
 const publicDirectory = new URL('../public/', import.meta.url);
 const files = {
   '/': ['index.html', 'text/html'],
   '/app.js': ['app.js', 'text/javascript'],
   '/inventory.js': ['inventory.js', 'text/javascript'],
+  '/reports.js': ['reports.js', 'text/javascript'],
   '/styles.css': ['styles.css', 'text/css']
 };
 function respond(res, status, body) {
@@ -299,6 +301,12 @@ export function createApp(
         return respond(res, 200, {
           message: 'Password changed. Sign in again on all devices.'
         });
+      }
+      if (req.method === 'GET' && url.pathname === '/api/reports') {
+        const value = url.searchParams.get('year');
+        if (!value || !/^\d{4}$/.test(value) || Number(value) < 1)
+          return respond(res, 400, { error: 'Choose a valid report year.' });
+        return respond(res, 200, reports(db, session.user_id, Number(value)));
       }
       if (req.method === 'GET' && url.pathname === '/api/inventory')
         return respond(
