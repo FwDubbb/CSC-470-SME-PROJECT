@@ -726,11 +726,6 @@ try {
   $("login-button").disabled = false;
 }
 
-$("today-label").textContent = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-}).format(new Date());
 for (const link of document.querySelectorAll(".section-nav a"))
   link.addEventListener("click", () => {
     for (const item of document.querySelectorAll(".section-nav a"))

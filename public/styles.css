@@ -328,7 +328,7 @@ p {
   display: grid;
   grid-template-columns: 1.15fr 1fr 1fr;
   gap: 15px;
-  margin-bottom: 33px;
+  margin-bottom: 96px;
 }
 .totals article {
   background: white;
@@ -848,8 +848,8 @@ tbody tr:hover {
   background: #fcfcff;
 }
 .inventory-section {
-  padding-top: 38px;
-  margin-top: 36px;
+  padding-top: 48px;
+  margin-top: 48px;
   border-top: 1px solid #dfe2ec;
   scroll-margin-top: 85px;
 }
@@ -1438,7 +1438,7 @@ dialog p {
   .totals {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-bottom: 27px;
+    margin-bottom: 54px;
   }
   .totals .balance {
     grid-column: 1/-1;
@@ -1817,7 +1817,7 @@ th {
 }
 .reports {
   padding-bottom: 36px;
-  margin-bottom: 36px;
+  margin-bottom: 48px;
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 90px;
   color: var(--ink);
@@ -1837,16 +1837,13 @@ th {
   font-weight: 700;
   margin: 0 0 10px;
 }
-.reports-heading h2 {
+h2.section-title {
   font-family: Bahnschrift, "Segoe UI Variable Display", "Segoe UI", sans-serif;
   font-size: 40px;
   font-weight: 600;
   letter-spacing: -1.6px;
   line-height: 1.1;
   margin: 0;
-}
-.reports-heading h2 span {
-  color: var(--blue);
 }
 .reports-heading p:last-child {
   margin-bottom: 0;
@@ -2135,7 +2132,7 @@ th {
   font-size: 11px;
 }
 @media (min-width: 1600px) {
-  .reports-heading h2 {
+  h2.section-title {
     font-size: 46px;
   }
   .report-metric strong,
@@ -2144,7 +2141,7 @@ th {
   }
 }
 @media (max-width: 1200px) {
-  .reports-heading h2 {
+  h2.section-title {
     font-size: 34px;
   }
   .report-metric strong,
@@ -2169,7 +2166,7 @@ th {
   .reports {
     scroll-margin-top: 130px;
   }
-  .reports-heading h2 {
+  h2.section-title {
     font-size: 30px;
   }
   .reports-heading p:last-child {

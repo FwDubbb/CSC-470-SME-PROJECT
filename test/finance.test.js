@@ -182,6 +182,12 @@ test("CRUD, filtering, exact-cent totals, HTML serving, and restart persistence"
       navigationMarkup.indexOf('href="#finance-section"') <
         navigationMarkup.indexOf('href="#reports-section"'),
     );
+    const overview = await fetch(app.url + "/partials/overview.html");
+    const overviewMarkup = await overview.text();
+    assert.equal((overviewMarkup.match(/<article(?:\s|>)/g) || []).length, 3);
+    assert.match(overviewMarkup, /<h2>Overview<\/h2>/);
+    for (const id of ["balance", "income", "expenses"])
+      assert.match(overviewMarkup, new RegExp(`id="${id}"`));
     assert.equal((await app.request("/api/categories")).body.length, 8);
     assert.deepEqual((await app.request("/api/summary")).body.allTime, {
       income: 0,
