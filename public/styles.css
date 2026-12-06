@@ -330,6 +330,12 @@ p {
   gap: 15px;
   margin-bottom: 96px;
 }
+.overview-section .totals {
+  margin-bottom: 24px;
+}
+.overview-recent {
+  margin-bottom: 96px;
+}
 .totals article {
   background: white;
   border: 1px solid var(--line);
@@ -1438,6 +1444,9 @@ dialog p {
   .totals {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+    margin-bottom: 54px;
+  }
+  .overview-recent {
     margin-bottom: 54px;
   }
   .totals .balance {

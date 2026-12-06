@@ -281,6 +281,20 @@ test("date/search filters, pagination, filtered totals and safe CSV export", asy
         category_id: 1,
         description: '=HYPERLINK("evil")\nquoted, value',
       },
+      {
+        type: "income",
+        amount: "1.00",
+        date: "2026-11-15",
+        category_id: 1,
+        description: "Recent transaction one",
+      },
+      {
+        type: "income",
+        amount: "2.00",
+        date: "2026-12-01",
+        category_id: 1,
+        description: "Recent transaction two",
+      },
     ];
     for (const t of transactions)
       assert.equal(
@@ -297,6 +311,23 @@ test("date/search filters, pagination, filtered totals and safe CSV export", asy
     assert.equal(result.data.total, 2);
     assert.equal(result.data.items.length, 1);
     assert.equal(result.data.items[0].date, "2026-10-31");
+    const recent = await app.call(
+      "/api/transactions?page=1&pageSize=5",
+      "GET",
+      undefined,
+      auth,
+    );
+    assert.equal(recent.data.total, 6);
+    assert.deepEqual(
+      recent.data.items.map((transaction) => transaction.description),
+      [
+        "Recent transaction two",
+        "Recent transaction one",
+        '=HYPERLINK("evil")\nquoted, value',
+        "Rent Alpha",
+        "Client Alpha",
+      ],
+    );
     const next = await app.call(
       "/api/transactions?" + query + "&pageSize=1&page=2",
       "GET",
@@ -313,9 +344,9 @@ test("date/search filters, pagination, filtered totals and safe CSV export", asy
       balance: 8005,
     });
     assert.deepEqual(totals.allTime, {
-      income: 11510,
+      income: 11810,
       expenses: 2005,
-      balance: 9505,
+      balance: 9805,
     });
     assert.equal(
       (

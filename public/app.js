@@ -34,6 +34,7 @@ let saleItems = [],
   editingSale = null;
 let categories = [],
   records = [],
+  recentRecords = [],
   editingId = null,
   requestVersion = 0,
   mutating = false;
@@ -187,9 +188,9 @@ function cell(text, className = "") {
   el.className = className;
   return el;
 }
-function render() {
-  $("transactions").replaceChildren();
-  for (const record of records) {
+function renderTransactionRows(target, transactionRecords) {
+  target.replaceChildren();
+  for (const record of transactionRecords) {
     const row = document.createElement("tr");
     const detail = cell("");
     const description = document.createElement("span");
@@ -254,8 +255,13 @@ function render() {
       ),
       actionCell,
     );
-    $("transactions").append(row);
+    target.append(row);
   }
+}
+function render() {
+  renderTransactionRows($("transactions"), records);
+  renderTransactionRows($("recent-transactions"), recentRecords);
+  $("recent-empty").hidden = recentRecords.length > 0;
   $("count").textContent = `${total} record${total === 1 ? "" : "s"}`;
   $("empty").hidden = records.length > 0;
 }
@@ -276,12 +282,15 @@ async function refresh() {
   const query = currentFilters();
   query.set("page", page);
   query.set("pageSize", $("page-size").value);
-  const [result, totals] = await Promise.all([
+  const recentQuery = new URLSearchParams({ page: "1", pageSize: "5" });
+  const [result, totals, recent] = await Promise.all([
     api("/api/transactions?" + query),
     api("/api/summary?" + query),
+    api("/api/transactions?" + recentQuery),
   ]);
   if (version !== requestVersion || !authenticated) return;
   records = result.items;
+  recentRecords = recent.items;
   total = result.total;
   page = result.page;
   render();
@@ -513,6 +522,7 @@ function showLogin(text = "") {
   requestVersion++;
   clearTimeout(searchTimer);
   records = [];
+  recentRecords = [];
   total = 0;
   editingId = null;
   editingSale = null;

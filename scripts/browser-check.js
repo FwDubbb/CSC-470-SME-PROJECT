@@ -133,6 +133,15 @@ try {
   await wait(
     "!document.getElementById('finance-view').hidden && !document.getElementById('entry-fields').disabled",
   );
+  assert.equal(
+    await evaluate(
+      "getComputedStyle(document.getElementById('recent-transactions-title')).fontSize",
+    ),
+    await evaluate(
+      "getComputedStyle(document.getElementById('form-title')).fontSize",
+    ),
+    "Recent transactions heading should match the New entry heading size",
+  );
   await evaluate("document.getElementById('logout').click()");
   await wait("!document.getElementById('login-view').hidden");
   assert.equal(
@@ -149,6 +158,7 @@ try {
     "document.getElementById('amount').value='150.25';document.getElementById('description').value='Browser test income';document.getElementById('transaction-form').requestSubmit()",
   );
   await wait("document.getElementById('count').textContent==='1 record'");
+  await wait("document.querySelectorAll('#recent-transactions tr').length===1");
   assert.equal(
     await evaluate("document.getElementById('balance').textContent"),
     "$150.25",
@@ -157,6 +167,7 @@ try {
     "document.querySelector('input[value=expense]').click();document.getElementById('amount').value='25.10';document.getElementById('description').value='Browser rent';document.getElementById('transaction-form').requestSubmit()",
   );
   await wait("document.getElementById('count').textContent==='2 records'");
+  await wait("document.querySelectorAll('#recent-transactions tr').length===2");
   assert.equal(
     await evaluate("document.getElementById('balance').textContent"),
     "$125.15",
@@ -177,6 +188,13 @@ try {
     "document.getElementById('filter-search').value='rent';document.getElementById('filter-search').dispatchEvent(new Event('input'))",
   );
   await wait("document.getElementById('count').textContent==='1 record'");
+  assert.equal(
+    await evaluate(
+      "document.querySelectorAll('#recent-transactions tr').length",
+    ),
+    2,
+    "Overview recent transactions should ignore history filters",
+  );
   assert.equal(
     await evaluate("document.getElementById('filtered-expenses').textContent"),
     "$20.00",
@@ -317,6 +335,13 @@ try {
     await evaluate("document.querySelectorAll('#report-table tr').length"),
     0,
     "Signing out clears report data",
+  );
+  assert.equal(
+    await evaluate(
+      "document.querySelectorAll('#recent-transactions tr').length",
+    ),
+    0,
+    "Signing out clears recent transaction data",
   );
   const loginMobile = await send("Page.captureScreenshot", {
     format: "png",

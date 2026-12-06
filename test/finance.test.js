@@ -185,7 +185,8 @@ test("CRUD, filtering, exact-cent totals, HTML serving, and restart persistence"
     const overview = await fetch(app.url + "/partials/overview.html");
     const overviewMarkup = await overview.text();
     assert.equal((overviewMarkup.match(/<article(?:\s|>)/g) || []).length, 3);
-    assert.match(overviewMarkup, /<h2>Overview<\/h2>/);
+    assert.match(overviewMarkup, /<h2[^>]*>Overview<\/h2>/);
+    assert.match(overviewMarkup, /<tbody id="recent-transactions"><\/tbody>/);
     for (const id of ["balance", "income", "expenses"])
       assert.match(overviewMarkup, new RegExp(`id="${id}"`));
     assert.equal((await app.request("/api/categories")).body.length, 8);
