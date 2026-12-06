@@ -150,9 +150,29 @@ test("CRUD, filtering, exact-cent totals, HTML serving, and restart persistence"
   let app;
   try {
     app = await start(filename);
-    assert.equal((await fetch(app.url)).status, 200);
+    const page = await fetch(app.url);
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), /id="navigation-root"/);
     for (const file of ["/app.js", "/styles.css"])
       assert.equal((await fetch(app.url + file)).status, 200);
+    const partials = [
+      "navigation",
+      "topbar",
+      "auth",
+      "reports",
+      "overview",
+      "transaction-form",
+      "transaction-history",
+      "inventory",
+      "dialogs",
+    ];
+    for (const partial of partials)
+      assert.equal(
+        (await fetch(`${app.url}/partials/${partial}.html`)).status,
+        200,
+      );
+    const navigation = await fetch(app.url + "/partials/navigation.html");
+    assert.match(await navigation.text(), /href="#reports-section"/);
     assert.equal((await app.request("/api/categories")).body.length, 8);
     assert.deepEqual((await app.request("/api/summary")).body.allTime, {
       income: 0,

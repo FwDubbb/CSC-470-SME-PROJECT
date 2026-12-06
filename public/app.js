@@ -1,5 +1,29 @@
 import { createInventory } from "./inventory.js";
 import { createReports } from "./reports.js";
+
+const partials = [
+  ["navigation-root", "navigation"],
+  ["topbar-root", "topbar"],
+  ["auth-layout", "auth"],
+  ["reports-root", "reports"],
+  ["overview-root", "overview"],
+  ["transaction-form-root", "transaction-form"],
+  ["transaction-history-root", "transaction-history"],
+  ["inventory-root", "inventory"],
+  ["dialogs-root", "dialogs"],
+];
+
+await Promise.all(
+  partials.map(async ([rootId, name]) => {
+    const root = document.getElementById(rootId);
+    if (!root) throw new Error(`Missing page section root: ${rootId}`);
+
+    const response = await fetch(`/partials/${name}.html`);
+    if (!response.ok) throw new Error(`Unable to load the ${name} section.`);
+    root.innerHTML = await response.text();
+  }),
+);
+
 const $ = (id) => document.getElementById(id);
 const form = $("transaction-form");
 const money = (cents) =>
