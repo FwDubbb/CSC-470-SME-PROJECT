@@ -1,0 +1,102 @@
+<div class="intro">
+  <div>
+    <p class="eyebrow">02 / THE STOCKROOM</p>
+    <h2 id="inventory-heading">Inventory</h2>
+    <p>A place for everything you have on hand.</p>
+  </div>
+  <span id="inventory-count" class="count">0 items</span>
+</div>
+
+<div id="inventory-message" role="status" aria-live="polite"></div>
+
+<div class="workspace">
+  <section class="panel entry">
+    <div class="section-head">
+      <h3 id="inventory-form-title">Add an item</h3>
+      <p>Name it. Count it. Keep it current.</p>
+    </div>
+    <form id="inventory-form">
+      <fieldset id="inventory-fields">
+        <label for="item-name">Item name</label>
+        <input
+          id="item-name"
+          maxlength="100"
+          placeholder="e.g. Notebook"
+          required
+        />
+
+        <label for="item-quantity">Quantity in stock</label>
+        <input
+          id="item-quantity"
+          type="number"
+          min="0"
+          max="1000000"
+          step="1"
+          value="0"
+          required
+        />
+
+        <label for="item-price">Unit price (USD)</label>
+        <input
+          id="item-price"
+          type="number"
+          min="0"
+          max="9999999.99"
+          step="0.01"
+          value="0.00"
+          required
+        />
+
+        <button id="inventory-save" class="primary" type="submit">
+          Add item
+        </button>
+        <button id="inventory-cancel" class="secondary" type="button" hidden>
+          Cancel editing
+        </button>
+      </fieldset>
+    </form>
+  </section>
+
+  <section class="panel history">
+    <div class="section-head">
+      <h3>On the shelves</h3>
+      <p>Your stock list, without the spreadsheet shuffle.</p>
+    </div>
+    <div class="filters">
+      <div>
+        <label for="inventory-search">Find an item</label>
+        <input
+          id="inventory-search"
+          type="search"
+          maxlength="100"
+          placeholder="Search item names..."
+        />
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Unit price</th>
+            <th>Status</th>
+            <th><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="inventory-items"></tbody>
+      </table>
+    </div>
+    <div id="inventory-empty" class="empty">
+      <h3>No items yet.</h3>
+      <p>Add your first item to start tracking stock.</p>
+    </div>
+    <button id="inventory-retry" class="secondary" type="button" hidden>
+      Retry loading inventory
+    </button>
+    <p class="history-foot">
+      Stock updates are manual. Inventory changes do not create income or
+      expense records.
+    </p>
+  </section>
+</div>

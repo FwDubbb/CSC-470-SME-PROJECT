@@ -1,0 +1,64 @@
+<dialog id="password-dialog">
+  <form id="password-form">
+    <h2>Change password</h2>
+    <label for="current-password">Current password</label>
+    <input
+      id="current-password"
+      type="password"
+      autocomplete="current-password"
+      maxlength="128"
+      required
+    />
+
+    <label for="new-password">New password (15-128 characters)</label>
+    <input
+      id="new-password"
+      type="password"
+      autocomplete="new-password"
+      minlength="15"
+      maxlength="128"
+      required
+    />
+
+    <label for="confirm-password">Confirm new password</label>
+    <input
+      id="confirm-password"
+      type="password"
+      autocomplete="new-password"
+      minlength="15"
+      maxlength="128"
+      required
+    />
+
+    <p id="password-message" role="status"></p>
+    <div class="dialog-actions">
+      <button id="password-cancel" type="button" class="secondary">
+        Cancel
+      </button>
+      <button id="password-save" class="primary">Change password</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="delete-dialog">
+  <form method="dialog">
+    <h2>Delete transaction?</h2>
+    <p>This permanently removes the selected record.</p>
+    <div class="dialog-actions">
+      <button value="cancel" class="secondary">Keep record</button>
+      <button value="delete" class="danger">Delete transaction</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="inventory-delete-dialog">
+  <form method="dialog">
+    <h2>Delete inventory item?</h2>
+    <p id="inventory-delete-name"></p>
+    <p>This permanently removes the item from your stock list.</p>
+    <div class="dialog-actions">
+      <button class="secondary" value="cancel">Keep item</button>
+      <button class="danger" value="delete">Delete item</button>
+    </div>
+  </form>
+</dialog>
