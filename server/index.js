@@ -1,8 +1,9 @@
+import { saveTransaction, deleteTransaction } from "./transactions.js";
 import { validateInventory } from "./inventory.js";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { openDatabase, validateTransaction } from "./db.js";
+import { openDatabase } from "./db.js";
 import {
   initializeAuth,
   sessionFor,
@@ -15,12 +16,14 @@ import {
 } from "./auth.js";
 import { databasePath, lockDatabase } from "./storage.js";
 import { filters, summary, listTransactions, csv } from "./queries.js";
+import { reports } from "./reports.js";
 
 const publicDirectory = new URL("../public/", import.meta.url);
 const files = {
   "/": ["index.html", "text/html"],
   "/app.js": ["app.js", "text/javascript"],
   "/inventory.js": ["inventory.js", "text/javascript"],
+  "/reports.js": ["reports.js", "text/javascript"],
   "/styles.css": ["styles.css", "text/css"],
 };
 function respond(res, status, body) {
@@ -91,17 +94,6 @@ export function createApp(
         const [name, type] = files[url.pathname];
         const content = await readFile(new URL(name, publicDirectory));
         res.writeHead(200, { "Content-Type": `${type}; charset=utf-8` });
-        return res.end(content);
-      }
-      if (
-        req.method === "GET" &&
-        /^\/partials\/[a-z-]+\.html$/.test(url.pathname)
-      ) {
-        const partialName = url.pathname.slice("/partials/".length);
-        const content = await readFile(
-          new URL(`partials/${partialName}`, publicDirectory),
-        );
-        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
         return res.end(content);
       }
       if (!url.pathname.startsWith("/api/"))
@@ -310,6 +302,12 @@ export function createApp(
           message: "Password changed. Sign in again on all devices.",
         });
       }
+      if (req.method === "GET" && url.pathname === "/api/reports") {
+        const value = url.searchParams.get("year");
+        if (!value || !/^\d{4}$/.test(value) || Number(value) < 1)
+          return respond(res, 400, { error: "Choose a valid report year." });
+        return respond(res, 200, reports(db, session.user_id, Number(value)));
+      }
       if (req.method === "GET" && url.pathname === "/api/inventory")
         return respond(
           res,
@@ -374,6 +372,17 @@ export function createApp(
         });
       }
       if (req.method === "DELETE" && inventoryMatch) {
+        if (
+          db
+            .prepare(
+              "SELECT id FROM transactions WHERE inventory_id=? AND user_id=?",
+            )
+            .get(Number(inventoryMatch[1]), session.user_id)
+        )
+          return respond(res, 409, {
+            error:
+              "This item has recorded sales. Keep it for sale history, or delete its sales first to restore stock.",
+          });
         const result = db
           .prepare("DELETE FROM inventory WHERE id=? AND user_id=?")
           .run(Number(inventoryMatch[1]), session.user_id);
@@ -445,54 +454,19 @@ export function createApp(
         (req.method === "POST" && url.pathname === "/api/transactions") ||
         (req.method === "PUT" && match)
       ) {
-        const t = validateTransaction(await readBody(req), db);
-        if (match) {
-          const result = db
-            .prepare(
-              "UPDATE transactions SET type=?,amount_cents=?,date=?,category_id=?,description=? WHERE id=? AND user_id=?",
-            )
-            .run(
-              t.type,
-              t.amount_cents,
-              t.date,
-              t.category_id,
-              t.description,
-              Number(match[1]),
-              session.user_id,
-            );
-          return respond(
-            res,
-            result.changes ? 200 : 404,
-            result.changes
-              ? { id: Number(match[1]), ...t }
-              : { error: "Transaction not found." },
-          );
-        }
-        const result = db
-          .prepare(
-            "INSERT INTO transactions(user_id,type,amount_cents,date,category_id,description) VALUES (?,?,?,?,?,?)",
-          )
-          .run(
-            session.user_id,
-            t.type,
-            t.amount_cents,
-            t.date,
-            t.category_id,
-            t.description,
-          );
-        return respond(res, 201, { id: Number(result.lastInsertRowid), ...t });
+        const transaction = saveTransaction(
+          db,
+          session.user_id,
+          await readBody(req),
+          match ? Number(match[1]) : null,
+        );
+        return respond(res, match ? 200 : 201, transaction);
       }
       if (req.method === "DELETE" && match) {
-        const result = db
-          .prepare("DELETE FROM transactions WHERE id=? AND user_id=?")
-          .run(Number(match[1]), session.user_id);
-        return respond(
-          res,
-          result.changes ? 200 : 404,
-          result.changes
-            ? { message: "Transaction deleted." }
-            : { error: "Transaction not found." },
-        );
+        deleteTransaction(db, session.user_id, Number(match[1]));
+        return respond(res, 200, {
+          message: "Transaction deleted. Any linked stock has been restored.",
+        });
       }
       respond(res, 404, { error: "Not found." });
     } catch (error) {

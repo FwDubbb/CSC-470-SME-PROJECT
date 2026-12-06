@@ -56,6 +56,94 @@ const expense = {
   category_id: 4,
   description: "Rent",
 };
+
+test("reports aggregate all monthly records, isolate accounts, and include current stock", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "reports-test-"));
+  const app = await start(join(dir, "test.sqlite"));
+  try {
+    assert.equal((await fetch(app.url + "/api/reports?year=2026")).status, 401);
+    for (const query of [
+      "",
+      "?year=0",
+      "?year=2026junk",
+      "?year=10000",
+      "?year=-1",
+    ]) {
+      assert.equal((await app.request("/api/reports" + query)).status, 400);
+    }
+    const empty = (await app.request("/api/reports?year=2026")).body;
+    assert.equal(empty.months.length, 12);
+    assert.ok(
+      empty.months.every((row) => row.balance === 0 && row.count === 0),
+    );
+    assert.deepEqual(empty.categories, []);
+    assert.equal(empty.stock.items, 0);
+    const userId = app.db
+      .prepare("SELECT id FROM users WHERE username=?")
+      .get("owner").id;
+    const otherId = Number(
+      app.db
+        .prepare("INSERT INTO users(username,password_hash) VALUES (?,?)")
+        .run("other", "!unclaimed").lastInsertRowid,
+    );
+    const insert = app.db.prepare(
+      "INSERT INTO transactions(user_id,type,amount_cents,date,category_id,description) VALUES (?,?,?,?,?,?)",
+    );
+    for (let index = 0; index < 125; index++)
+      insert.run(userId, "income", 101, "2026-01-15", 1, "Sale");
+    insert.run(userId, "expense", 505, "2026-01-31", 4, "Rent");
+    insert.run(userId, "expense", 700, "2026-02-01", 4, "Rent");
+    insert.run(userId, "income", 900, "2025-12-31", 1, "Earlier year");
+    insert.run(userId, "income", 1000, "2026-12-31", 1, "Future entry");
+    insert.run(otherId, "income", 999999, "2026-01-15", 1, "Private");
+    insert.run(otherId, "expense", 999999, "2026-01-15", 4, "Private");
+    const addStock = app.db.prepare(
+      "INSERT INTO inventory(user_id,name,quantity,unit_price_cents) VALUES (?,?,?,?)",
+    );
+    addStock.run(userId, "Healthy", 10, 123);
+    addStock.run(userId, "Low", 5, 200);
+    addStock.run(userId, "Empty", 0, 999);
+    addStock.run(otherId, "Private stock", 100, 9999);
+    const result = await app.request("/api/reports?year=2026");
+    assert.equal(result.status, 200);
+    assert.deepEqual(result.body.months[0], {
+      month: 1,
+      income: 12625,
+      expenses: 505,
+      balance: 12120,
+      count: 126,
+    });
+    assert.equal(result.body.months[1].balance, -700);
+    assert.equal(result.body.months[11].income, 1000);
+    assert.deepEqual(result.body.years, [2026, 2025]);
+    assert.deepEqual(result.body.stock, {
+      items: 3,
+      units: 15,
+      value: 2230,
+      outOfStock: 1,
+      lowStock: 1,
+    });
+    assert.deepEqual(
+      result.body.categories.find((category) => category.month === 1),
+      { month: 1, name: "Rent", amount: 505 },
+    );
+    app.db
+      .prepare("DELETE FROM transactions WHERE user_id=? AND date=?")
+      .run(userId, "2026-01-15");
+    assert.equal(
+      (await app.request("/api/reports?year=2026")).body.months[0].balance,
+      -505,
+    );
+    assert.equal(
+      (await app.request("/api/reports?year=2025")).body.months[11].income,
+      900,
+    );
+    assert.equal((await fetch(app.url + "/reports.js")).status, 200);
+  } finally {
+    await app.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 test("CRUD, filtering, exact-cent totals, HTML serving, and restart persistence", async () => {
   const dir = mkdtempSync(join(tmpdir(), "finance-test-"));
   const filename = join(dir, "test.sqlite");

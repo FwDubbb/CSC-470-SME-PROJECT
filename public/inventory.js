@@ -1,4 +1,9 @@
-﻿export function createInventory({ api, money }) {
+﻿export function createInventory({
+  api,
+  money,
+  onChange = () => {},
+  onSell = () => {},
+}) {
   const $ = (id) => document.getElementById(id);
   let items = [],
     editingId = null,
@@ -51,6 +56,7 @@
         actions = document.createElement("div");
       actions.className = "actions";
       for (const [label, handler] of [
+        ["Sell", () => onSell(item)],
         ["Edit", () => edit(item)],
         ["Delete", () => remove(item)],
       ]) {
@@ -58,7 +64,7 @@
         button.type = "button";
         button.textContent = label;
         button.className = label === "Delete" ? "delete" : "";
-        button.disabled = mutating;
+        button.disabled = mutating || (label === "Sell" && item.quantity === 0);
         button.setAttribute(
           "aria-label",
           label + " inventory item " + item.name,
@@ -81,6 +87,7 @@
     const result = await api("/api/inventory");
     if (version !== generation) return;
     items = result;
+    onChange(items);
     render();
     $("inventory-retry").hidden = true;
   }
@@ -162,6 +169,7 @@
     clear() {
       generation++;
       items = [];
+      onChange(items);
       resetForm();
       $("inventory-search").value = "";
       $("inventory-delete-dialog").close();

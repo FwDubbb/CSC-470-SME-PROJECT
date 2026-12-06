@@ -27,14 +27,19 @@ export function openDatabase(filename) {
         !db
           .prepare("PRAGMA table_info(transactions)")
           .all()
-          .some((column) => column.name === "user_id"));
+          .some((column) => column.name === "user_id")) ||
+      (oldTransactions &&
+        !db
+          .prepare("PRAGMA table_info(transactions)")
+          .all()
+          .some((column) => column.name === "inventory_id"));
     if (filename !== ":memory:" && needsMigration) {
       const folder = join(dirname(filename), "backups");
       mkdirSync(folder, { recursive: true });
       db.prepare("VACUUM INTO ?").run(
         join(
           folder,
-          "before-accounts-" + Date.now() + "-" + randomUUID() + ".sqlite",
+          "before-linked-sales-" + Date.now() + "-" + randomUUID() + ".sqlite",
         ),
       );
     }

@@ -1,37 +1,13 @@
 import { createInventory } from "./inventory.js";
-
-async function loadPartials() {
-  const partials = [
-    ["navigation-root", "navigation"],
-    ["topbar-root", "topbar"],
-    ["auth-layout", "auth"],
-    ["overview-root", "overview"],
-    ["transaction-form-root", "transaction-form"],
-    ["transaction-history-root", "transaction-history"],
-    ["inventory-root", "inventory"],
-    ["dialogs-root", "dialogs"],
-  ];
-
-  await Promise.all(
-    partials.map(async ([rootId, name]) => {
-      const response = await fetch(`/partials/${name}.html`);
-      if (!response.ok) {
-        throw new Error(`Could not load the ${name} page section.`);
-      }
-      const markup = await response.text();
-      document.getElementById(rootId).innerHTML = markup;
-    }),
-  );
-}
-
-await loadPartials();
-
+import { createReports } from "./reports.js";
 const $ = (id) => document.getElementById(id);
 const form = $("transaction-form");
 const money = (cents) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
     cents / 100,
   );
+let saleItems = [],
+  editingSale = null;
 let categories = [],
   records = [],
   editingId = null,
@@ -66,7 +42,98 @@ async function api(path, options = {}) {
     throw new Error(body.error || "Something went wrong. Please retry.");
   return body;
 }
-const inventory = createInventory({ api, money });
+const reports = createReports({ api, money });
+const inventory = createInventory({
+  api,
+  money,
+  onChange: syncSaleItems,
+  onSell: startSale,
+});
+function isSale() {
+  return $("entry-mode").value === "sale";
+}
+function syncSaleItems(items) {
+  saleItems = items;
+  const selected = $("sale-item").value;
+  $("sale-item").replaceChildren(
+    new Option(
+      items.length ? "Choose an item" : "Add an inventory item first",
+      "",
+    ),
+    ...items.map(
+      (item) =>
+        new Option(item.name + " (" + item.quantity + " in stock)", item.id),
+    ),
+  );
+  if (items.some((item) => String(item.id) === selected))
+    $("sale-item").value = selected;
+  updateSaleTotal();
+  if (authenticated) void reports.load();
+}
+function updateSaleTotal() {
+  if (!isSale()) return;
+  const item = saleItems.find(
+    (item) => item.id === Number($("sale-item").value),
+  );
+  const available =
+    (item?.quantity || 0) +
+    (editingSale && item && editingSale.inventory_id === item.id
+      ? editingSale.sale_quantity
+      : 0);
+  $("sale-stock").textContent = item
+    ? available + " available for this sale. Stock updates when you save."
+    : "Choose an item from your inventory.";
+  const price = $("sale-price").value,
+    quantity = Number($("sale-quantity").value);
+  if (
+    !/^\d+(\.\d{1,2})?$/.test(price) ||
+    !Number.isSafeInteger(quantity) ||
+    quantity < 1
+  ) {
+    $("amount").value = "";
+    return;
+  }
+  const [whole, fraction = ""] = price.split("."),
+    cents = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+  $("amount").value = ((cents * quantity) / 100).toFixed(2);
+}
+function setEntryMode() {
+  const sale = isSale();
+  $("sale-fields").hidden = !sale;
+  $("type-choice").hidden = sale;
+  for (const id of ["sale-item", "sale-quantity", "sale-price"]) {
+    $(id).disabled = !sale;
+    $(id).required = sale;
+  }
+  for (const radio of form.elements.type) radio.disabled = sale;
+  $("category").disabled = sale;
+  $("amount").readOnly = sale;
+  $("amount-label").textContent = sale ? "Sale total (USD)" : "Amount (USD)";
+  if (sale) {
+    form.elements.type.value = "income";
+    fillCategories();
+    $("category").value =
+      categories.find(
+        (category) => category.name === "Sales" && category.type === "income",
+      )?.id || "";
+    updateSaleTotal();
+  }
+  if (!editingId)
+    $("save").textContent = sale ? "Record sale" : "Add transaction";
+}
+function startSale(item) {
+  if (mutating) return;
+  resetForm();
+  $("entry-mode").value = "sale";
+  setEntryMode();
+  $("sale-item").value = item.id;
+  $("sale-price").value = item.unit_price_cents
+    ? (item.unit_price_cents / 100).toFixed(2)
+    : "";
+  updateSaleTotal();
+  form.scrollIntoView({ block: "center" });
+  $("sale-quantity").focus();
+}
 function fillCategories() {
   const current = $("category").value;
   $("category").replaceChildren(
@@ -79,7 +146,9 @@ function fillCategories() {
 }
 function resetForm() {
   editingId = null;
+  editingSale = null;
   form.reset();
+  setEntryMode();
   const today = new Date();
   $("date").value =
     `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
@@ -110,10 +179,25 @@ function render() {
       { year: "numeric", month: "short", day: "numeric" },
     );
     detail.append(description, date);
+    if (record.inventory_id) {
+      const sale = document.createElement("span");
+      sale.className = "sale-detail";
+      sale.textContent =
+        record.sale_quantity +
+        " x " +
+        record.sale_item_name +
+        " @ " +
+        money(record.sale_unit_price_cents);
+      detail.append(sale);
+    }
     const type = cell("");
     const badge = document.createElement("span");
     badge.className = `badge ${record.type}`;
-    badge.textContent = record.type === "income" ? "Income" : "Expense";
+    badge.textContent = record.inventory_id
+      ? "Sale"
+      : record.type === "income"
+        ? "Income"
+        : "Expense";
     type.append(badge);
     const actionCell = cell("");
     const actions = document.createElement("div");
@@ -186,6 +270,7 @@ async function refresh() {
   $("previous-page").disabled = page <= 1;
   $("next-page").disabled = page >= pages;
   $("retry").hidden = true;
+  void reports.load();
 }
 async function load() {
   try {
@@ -198,8 +283,17 @@ async function load() {
 function edit(record) {
   if (mutating) return;
   editingId = record.id;
+  editingSale = record.inventory_id ? record : null;
+  $("entry-mode").value = record.inventory_id ? "sale" : "manual";
   form.elements.type.value = record.type;
+  setEntryMode();
   fillCategories();
+  if (record.inventory_id) {
+    $("sale-item").value = record.inventory_id;
+    $("sale-quantity").value = record.sale_quantity;
+    $("sale-price").value = (record.sale_unit_price_cents / 100).toFixed(2);
+    updateSaleTotal();
+  }
   $("amount").value = (record.amount_cents / 100).toFixed(2);
   $("date").value = record.date;
   $("category").value = record.category_id;
@@ -213,6 +307,8 @@ function edit(record) {
 function duplicate(record) {
   edit(record);
   editingId = null;
+  editingSale = null;
+  updateSaleTotal();
   $("form-title").textContent = "Make it another";
   $("save").textContent = "Add duplicate";
   message("Review the date and details, then save as a new transaction.");
@@ -227,6 +323,11 @@ async function remove(record) {
   busy(true);
   try {
     const dialog = $("delete-dialog");
+    $("delete-transaction-note").textContent = record.inventory_id
+      ? "Deleting this sale restores " +
+        record.sale_quantity +
+        " unit(s) to inventory and removes its income."
+      : "This permanently removes the selected record.";
     dialog.returnValue = "cancel";
     dialog.showModal();
     const confirmed = await new Promise((resolve) =>
@@ -239,8 +340,12 @@ async function remove(record) {
     if (!confirmed) return;
     await api("/api/transactions/" + record.id, { method: "DELETE" });
     if (editingId === record.id) resetForm();
-    message("Transaction deleted.");
-    await load();
+    message(
+      record.inventory_id
+        ? "Sale deleted. Stock restored."
+        : "Transaction deleted.",
+    );
+    await Promise.all([load(), inventory.load()]);
   } catch (error) {
     message(error.message, true);
   } finally {
@@ -257,7 +362,15 @@ form.addEventListener("submit", async (event) => {
     date: $("date").value,
     category_id: Number($("category").value),
     description: $("description").value,
+    inventory_id: isSale() ? Number($("sale-item").value) : null,
+    ...(isSale()
+      ? {
+          quantity: Number($("sale-quantity").value),
+          unit_price: $("sale-price").value,
+        }
+      : {}),
   };
+  const sale = isSale();
   busy(true);
   try {
     await api("/api/transactions" + (wasEditing ? "/" + wasEditing : ""), {
@@ -265,8 +378,14 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(payload),
     });
     resetForm();
-    message(wasEditing ? "Transaction updated." : "Transaction added.");
-    await load();
+    message(
+      sale
+        ? "Sale saved. Income and stock updated."
+        : wasEditing
+          ? "Transaction updated."
+          : "Transaction added.",
+    );
+    await Promise.all([load(), inventory.load()]);
   } catch (error) {
     message(error.message, true);
   } finally {
@@ -275,6 +394,18 @@ form.addEventListener("submit", async (event) => {
 });
 for (const radio of form.elements.type)
   radio.addEventListener("change", fillCategories);
+$("entry-mode").addEventListener("change", setEntryMode);
+$("sale-item").addEventListener("change", () => {
+  const item = saleItems.find(
+    (item) => item.id === Number($("sale-item").value),
+  );
+  $("sale-price").value = item?.unit_price_cents
+    ? (item.unit_price_cents / 100).toFixed(2)
+    : "";
+  updateSaleTotal();
+});
+for (const id of ["sale-quantity", "sale-price"])
+  $(id).addEventListener("input", updateSaleTotal);
 $("cancel").addEventListener("click", resetForm);
 for (const id of [
   "filter-type",
@@ -339,6 +470,8 @@ function setAuthMode(createAccount) {
 }
 function showLogin(text = "") {
   authGeneration++;
+  authenticated = false;
+  reports.clear();
   for (const id of [
     "filter-type",
     "filter-category",
@@ -358,8 +491,10 @@ function showLogin(text = "") {
   records = [];
   total = 0;
   editingId = null;
+  editingSale = null;
   render();
   form.reset();
+  setEntryMode();
   for (const name of ["income", "expenses", "balance"]) {
     $(name).textContent = "\u2014";
     $("filtered-" + name).textContent = "\u2014";

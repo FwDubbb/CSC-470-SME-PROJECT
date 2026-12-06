@@ -214,7 +214,7 @@ try {
     "10",
   );
   await evaluate(
-    "document.querySelector('#inventory-items .actions button').click();document.getElementById('item-quantity').value='0';document.getElementById('inventory-form').requestSubmit()",
+    "[...document.querySelectorAll('#inventory-items .actions button')].find(button=>button.textContent==='Edit').click();document.getElementById('item-quantity').value='0';document.getElementById('inventory-form').requestSubmit()",
   );
   await wait(
     "document.querySelector('#inventory-items .badge').textContent==='Out of stock' && !document.getElementById('inventory-fields').disabled",
@@ -251,6 +251,37 @@ try {
     "UI shows an unexpected error",
   );
   const artifacts = resolve("artifacts");
+  await wait(
+    "!document.getElementById('report-content').hidden && document.querySelectorAll('#report-table tr').length===12",
+  );
+  await evaluate(
+    "document.getElementById('report-month').value=new Date().getMonth();document.getElementById('report-month').dispatchEvent(new Event('change'))",
+  );
+  assert.equal(
+    await evaluate("document.getElementById('report-net').textContent"),
+    "$150.25",
+  );
+  assert.equal(
+    await evaluate(
+      "document.querySelectorAll('#report-bars .report-month-target').length",
+    ),
+    12,
+  );
+  await evaluate(
+    "document.querySelectorAll('#report-bars .report-month-target')[(new Date().getMonth()+1)%12].dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))",
+  );
+  assert.equal(
+    await evaluate("document.getElementById('report-month').value"),
+    String((new Date().getMonth() + 1) % 12),
+  );
+  assert.ok(
+    (
+      await evaluate("document.getElementById('report-status').textContent")
+    ).includes("No transactions"),
+  );
+  await evaluate(
+    "document.getElementById('report-month').value=new Date().getMonth();document.getElementById('report-month').dispatchEvent(new Event('change'));document.getElementById('reports-section').scrollIntoView()",
+  );
   mkdirSync(artifacts, { recursive: true });
   const desktop = await send("Page.captureScreenshot", {
     format: "png",
@@ -281,6 +312,11 @@ try {
   await evaluate("document.getElementById('logout').click()");
   await wait(
     "!document.getElementById('login-view').hidden && document.getElementById('finance-view').hidden",
+  );
+  assert.equal(
+    await evaluate("document.querySelectorAll('#report-table tr').length"),
+    0,
+    "Signing out clears report data",
   );
   const loginMobile = await send("Page.captureScreenshot", {
     format: "png",
@@ -397,9 +433,179 @@ try {
       await evaluate("document.getElementById('transactions').textContent")
     ).includes("Second person"),
   );
+  await evaluate(
+    "document.getElementById('item-name').value='Notebook for sales';document.getElementById('item-quantity').value='3';document.getElementById('item-price').value='5.00';document.getElementById('inventory-form').requestSubmit()",
+  );
+  await wait(
+    "document.querySelectorAll('#inventory-items tr').length===1 && !document.getElementById('inventory-fields').disabled",
+  );
+  await evaluate(
+    "[...document.querySelectorAll('#inventory-items button')].find(button=>button.textContent==='Sell').click()",
+  );
+  assert.equal(
+    await evaluate("document.getElementById('entry-mode').value"),
+    "sale",
+  );
+  assert.equal(
+    await evaluate("document.getElementById('amount').value"),
+    "5.00",
+  );
+  const saleScreen = await send("Page.captureScreenshot", {
+    format: "png",
+    captureBeyondViewport: true,
+  });
+  writeFileSync(
+    join(artifacts, "record-sale.png"),
+    Buffer.from(saleScreen.data, "base64"),
+  );
+  await evaluate("document.getElementById('transaction-form').requestSubmit()");
+  await wait(
+    "document.getElementById('balance').textContent==='$155.25' && document.querySelectorAll('#inventory-items td')[1].textContent==='2' && !document.getElementById('entry-fields').disabled",
+  );
+  assert.ok(
+    (
+      await evaluate(
+        "document.querySelector('#transactions .sale-detail').textContent",
+      )
+    ).includes("1 x Notebook for sales"),
+  );
+  await evaluate(
+    "[...document.querySelectorAll('#transactions tr:first-child .actions button')].find(button=>button.textContent==='Edit').click();document.getElementById('sale-quantity').value='2';document.getElementById('sale-quantity').dispatchEvent(new Event('input'));document.getElementById('transaction-form').requestSubmit()",
+  );
+  await wait(
+    "document.getElementById('balance').textContent==='$160.25' && document.querySelectorAll('#inventory-items td')[1].textContent==='1' && !document.getElementById('entry-fields').disabled",
+  );
+  await evaluate(
+    "[...document.querySelectorAll('#transactions tr:first-child .actions button')].find(button=>button.textContent==='Edit').click();document.getElementById('sale-quantity').value='9';document.getElementById('sale-quantity').dispatchEvent(new Event('input'));document.getElementById('transaction-form').requestSubmit()",
+  );
+  await wait(
+    "document.getElementById('message').textContent.includes('Not enough stock') && !document.getElementById('entry-fields').disabled",
+  );
+  assert.equal(
+    await evaluate("document.getElementById('balance').textContent"),
+    "$160.25",
+  );
+  assert.equal(
+    await evaluate(
+      "document.querySelectorAll('#inventory-items td')[1].textContent",
+    ),
+    "1",
+  );
+  await evaluate(
+    "document.getElementById('cancel').click();document.querySelector('#transactions tr:first-child .delete').click()",
+  );
+  await wait("document.getElementById('delete-dialog').open");
+  assert.ok(
+    (
+      await evaluate(
+        "document.getElementById('delete-transaction-note').textContent",
+      )
+    ).includes("restores 2"),
+  );
+  await evaluate(
+    "document.querySelector('#delete-dialog button[value=delete]').click()",
+  );
+  await wait(
+    "document.getElementById('balance').textContent==='$150.25' && document.querySelectorAll('#inventory-items td')[1].textContent==='3' && !document.getElementById('entry-fields').disabled",
+  );
+  assert.equal(
+    await evaluate(
+      "document.getElementById('message').classList.contains('error')",
+    ),
+    false,
+  );
+  // Populate a separate historical year in the disposable test database so every
+  // chart is exercised without adding example data to the user's real account.
+  const reportUser = app.db
+    .prepare("SELECT id FROM users WHERE username=?")
+    .get("browser-owner").id;
+  const reportEntry = app.db.prepare(
+    "INSERT INTO transactions(user_id,type,amount_cents,date,category_id,description) VALUES (?,?,?,?,?,?)",
+  );
+  for (let month = 1; month <= 12; month++) {
+    const date = `2024-${String(month).padStart(2, "0")}-15`;
+    reportEntry.run(
+      reportUser,
+      "income",
+      180000 + month * 17000,
+      date,
+      1,
+      "Report fixture sales",
+    );
+    reportEntry.run(
+      reportUser,
+      "expense",
+      75000 + month * 9000,
+      date,
+      4,
+      "Report fixture rent",
+    );
+    reportEntry.run(
+      reportUser,
+      "expense",
+      22000 + month * 3000,
+      date,
+      6,
+      "Report fixture supplies",
+    );
+  }
+  await evaluate("document.getElementById('report-retry').click()");
+  await wait(
+    "[...document.getElementById('report-year').options].some(option=>option.value==='2024')",
+  );
+  await evaluate(
+    "document.getElementById('report-year').value='2024';document.getElementById('report-year').dispatchEvent(new Event('change'))",
+  );
+  await wait(
+    "!document.getElementById('report-content').hidden && document.getElementById('report-table-caption').textContent.includes('2024')",
+  );
+  await evaluate(
+    "document.getElementById('report-month').value='0';document.getElementById('report-month').dispatchEvent(new Event('change'))",
+  );
+  assert.equal(
+    await evaluate("document.getElementById('report-net').textContent"),
+    "$880.00",
+  );
+  assert.equal(
+    await evaluate(
+      "document.querySelectorAll('#report-category-list li').length",
+    ),
+    2,
+  );
+  assert.equal(
+    await evaluate("document.querySelectorAll('#report-donut circle').length"),
+    3,
+  );
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 1365,
+    height: 1100,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  await evaluate("document.getElementById('reports-section').scrollIntoView()");
+  const reportDesktop = await send("Page.captureScreenshot", { format: "png" });
+  writeFileSync(
+    join(artifacts, "reports-desktop.png"),
+    Buffer.from(reportDesktop.data, "base64"),
+  );
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  assert.ok(
+    await evaluate("document.documentElement.scrollWidth<=window.innerWidth"),
+    "Reports overflow the mobile page",
+  );
+  const reportMobile = await send("Page.captureScreenshot", { format: "png" });
+  writeFileSync(
+    join(artifacts, "reports-mobile.png"),
+    Buffer.from(reportMobile.data, "base64"),
+  );
   assert.deepEqual(errors, []);
   console.log(
-    "Browser checks passed: first-run signup, automatic login, subsequent sign-in, income/expense entry, edit, duplicate review, filtering, totals, delete confirmation, mobile layout, inventory CRUD/search/reload, logout, and separate-account data isolation. Screenshots: artifacts/desktop.png and artifacts/mobile.png",
+    "Browser checks passed: first-run signup, automatic login, subsequent sign-in, income/expense entry, edit, duplicate review, filtering, totals, delete confirmation, mobile layout, inventory CRUD/search/reload, logout, and separate-account data isolation, linked sales, stock adjustments, and overselling protection. Screenshots: artifacts/desktop.png and artifacts/mobile.png",
   );
 } finally {
   try {
