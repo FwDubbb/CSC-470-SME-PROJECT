@@ -152,7 +152,12 @@ test("CRUD, filtering, exact-cent totals, HTML serving, and restart persistence"
     app = await start(filename);
     const page = await fetch(app.url);
     assert.equal(page.status, 200);
-    assert.match(await page.text(), /id="navigation-root"/);
+    const markup = await page.text();
+    assert.match(markup, /id="navigation-root"/);
+    assert.ok(
+      markup.indexOf('id="overview-root"') <
+        markup.indexOf('id="reports-root"'),
+    );
     for (const file of ["/app.js", "/styles.css"])
       assert.equal((await fetch(app.url + file)).status, 200);
     const partials = [
@@ -172,7 +177,11 @@ test("CRUD, filtering, exact-cent totals, HTML serving, and restart persistence"
         200,
       );
     const navigation = await fetch(app.url + "/partials/navigation.html");
-    assert.match(await navigation.text(), /href="#reports-section"/);
+    const navigationMarkup = await navigation.text();
+    assert.ok(
+      navigationMarkup.indexOf('href="#finance-section"') <
+        navigationMarkup.indexOf('href="#reports-section"'),
+    );
     assert.equal((await app.request("/api/categories")).body.length, 8);
     assert.deepEqual((await app.request("/api/summary")).body.allTime, {
       income: 0,
