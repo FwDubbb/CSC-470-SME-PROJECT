@@ -188,7 +188,7 @@ function cell(text, className = "") {
   el.className = className;
   return el;
 }
-function renderTransactionRows(target, transactionRecords) {
+function renderTransactionRows(target, transactionRecords, includeActions = true) {
   target.replaceChildren();
   for (const record of transactionRecords) {
     const row = document.createElement("tr");
@@ -224,27 +224,6 @@ function renderTransactionRows(target, transactionRecords) {
         ? "Income"
         : "Expense";
     type.append(badge);
-    const actionCell = cell("");
-    const actions = document.createElement("div");
-    actions.className = "actions";
-    for (const [label, handler] of [
-      ["Edit", () => edit(record)],
-      ["Duplicate", () => duplicate(record)],
-      ["Delete", () => remove(record)],
-    ]) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = label;
-      button.className = label === "Delete" ? "delete" : "";
-      button.disabled = mutating;
-      button.setAttribute(
-        "aria-label",
-        `${label} ${record.description || record.category}, ${money(record.amount_cents)}, ${record.date}`,
-      );
-      button.addEventListener("click", handler);
-      actions.append(button);
-    }
-    actionCell.append(actions);
     row.append(
       detail,
       cell(record.category),
@@ -253,14 +232,37 @@ function renderTransactionRows(target, transactionRecords) {
         (record.type === "income" ? "+" : "−") + money(record.amount_cents),
         `money ${record.type === "income" ? "income-money" : ""}`,
       ),
-      actionCell,
     );
+    if (includeActions) {
+      const actionCell = cell("");
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      for (const [label, handler] of [
+        ["Edit", () => edit(record)],
+        ["Duplicate", () => duplicate(record)],
+        ["Delete", () => remove(record)],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.className = label === "Delete" ? "delete" : "";
+        button.disabled = mutating;
+        button.setAttribute(
+          "aria-label",
+          `${label} ${record.description || record.category}, ${money(record.amount_cents)}, ${record.date}`,
+        );
+        button.addEventListener("click", handler);
+        actions.append(button);
+      }
+      actionCell.append(actions);
+      row.append(actionCell);
+    }
     target.append(row);
   }
 }
 function render() {
   renderTransactionRows($("transactions"), records);
-  renderTransactionRows($("recent-transactions"), recentRecords);
+  renderTransactionRows($("recent-transactions"), recentRecords, false);
   $("recent-empty").hidden = recentRecords.length > 0;
   $("count").textContent = `${total} record${total === 1 ? "" : "s"}`;
   $("empty").hidden = records.length > 0;

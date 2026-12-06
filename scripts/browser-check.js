@@ -169,6 +169,18 @@ try {
   await wait("document.getElementById('count').textContent==='2 records'");
   await wait("document.querySelectorAll('#recent-transactions tr').length===2");
   assert.equal(
+    await evaluate(
+      "document.querySelectorAll('#recent-transactions .actions').length",
+    ),
+    0,
+    "Overview recent transactions should not have row actions",
+  );
+  assert.equal(
+    await evaluate("document.querySelectorAll('#transactions .actions').length"),
+    2,
+    "Transaction history should retain row actions",
+  );
+  assert.equal(
     await evaluate("document.getElementById('balance').textContent"),
     "$125.15",
   );
