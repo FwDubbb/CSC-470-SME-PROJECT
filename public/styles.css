@@ -107,6 +107,7 @@ select:focus {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  margin-top: 85.3px;
 }
 .section-nav a {
   display: flex;
@@ -1351,6 +1352,7 @@ dialog p {
     flex-direction: row;
     gap: 8px;
     width: 100%;
+    margin-top: 0;
   }
   .section-nav a {
     font-size: 10px;
