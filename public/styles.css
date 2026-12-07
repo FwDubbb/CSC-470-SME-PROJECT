@@ -335,7 +335,7 @@ p {
   margin-bottom: 24px;
 }
 .overview-recent {
-  margin-bottom: 96px;
+  margin-bottom: 192px;
 }
 .totals article {
   background: white;
@@ -450,6 +450,12 @@ h3 {
   grid-template-columns: minmax(0, 1fr) 285px;
   gap: 20px;
   align-items: start;
+}
+.history-column {
+  min-width: 0;
+}
+.history-column > .section-head {
+  padding: 0 0 14px;
 }
 .workspace .history {
   order: 0;
@@ -1267,6 +1273,7 @@ dialog p {
   }
   .workspace {
     grid-template-columns: 1fr;
+    gap: 40px;
   }
   .workspace .entry {
     position: static;
@@ -1487,7 +1494,7 @@ dialog p {
     margin-bottom: 54px;
   }
   .overview-recent {
-    margin-bottom: 54px;
+    margin-bottom: 108px;
   }
   .totals .balance {
     grid-column: 1/-1;
@@ -1524,7 +1531,7 @@ dialog p {
     font-size: 8px;
   }
   .workspace {
-    gap: 16px;
+    gap: 32px;
   }
   .section-head {
     padding: 20px 18px 0;
@@ -1618,7 +1625,7 @@ dialog p {
     font-size: 8px;
   }
   .inventory-section {
-    margin-top: 29px;
+    margin-top: 58px;
     padding-top: 27px;
     scroll-margin-top: 128px;
   }
@@ -1869,7 +1876,7 @@ th {
 }
 .reports {
   padding-bottom: 36px;
-  margin-bottom: 48px;
+  margin-bottom: 96px;
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 90px;
   color: var(--ink);

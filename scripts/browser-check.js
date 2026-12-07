@@ -133,6 +133,13 @@ try {
   await wait(
     "!document.getElementById('finance-view').hidden && !document.getElementById('entry-fields').disabled",
   );
+  assert.equal(
+    await evaluate(
+      "document.querySelector('#transactions-section > .section-head h2')?.textContent.trim()==='Transaction History' && !document.querySelector('#transactions-section > .panel.history').contains(document.querySelector('#transactions-section > .section-head'))",
+    ),
+    true,
+    "Transaction History heading should sit above its white card",
+  );
   await evaluate("document.getElementById('filter-type').value='income'");
   assert.equal(
     await evaluate("!document.querySelector('.history-filter-panel').open"),

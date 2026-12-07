@@ -21,8 +21,22 @@
         <div id="reports-root"></div>
         <div class="workspace">
           <section id="transaction-form-root" class="panel entry"></section>
-          <section id="transactions-section" class="panel history">
-            <div id="transaction-history-root"></div>
+          <section
+            id="transactions-section"
+            class="history-column"
+            aria-labelledby="transactions-heading"
+          >
+            <div class="section-head history-heading">
+              <div>
+                <h2 id="transactions-heading" class="section-title">
+                  Transaction History
+                </h2>
+              </div>
+              <span id="count" class="count">0 records</span>
+            </div>
+            <div class="panel history">
+              <div id="transaction-history-root"></div>
+            </div>
           </section>
         </div>
         <section
