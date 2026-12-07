@@ -635,12 +635,47 @@ button:disabled {
 .filters .search-filter {
   flex-basis: 100%;
 }
+.history-filter-panel {
+  margin: 14px 7px 18px;
+  padding: 13px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f9f9fd;
+}
+.history-filter-panel > summary {
+  display: flex;
+  justify-content: flex-end;
+  cursor: pointer;
+  padding: 0 14px 8px;
+  list-style: none;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 500;
+}
+.history-filter-panel > summary::-webkit-details-marker {
+  display: none;
+}
+.history-filter-panel[open] .filter-toggle-show,
+.history-filter-panel:not([open]) .filter-toggle-hide {
+  display: none;
+}
+.history-filter-panel > summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.history-filter-panel .filters {
+  padding: 0 14px 12px;
+}
 .history-tools {
   display: flex;
   align-items: center;
   gap: 7px;
   flex-wrap: wrap;
   padding: 0 21px 18px;
+}
+.history-filter-panel .history-tools {
+  padding: 0 14px 14px;
 }
 .history-tools label {
   font-size: 9px;
@@ -1189,6 +1224,9 @@ dialog p {
   .section-head {
     padding-inline: 17px;
   }
+  .history-filter-panel {
+    margin-inline: 4px;
+  }
   .filters,
   .history-tools {
     padding-inline: 17px;
@@ -1518,6 +1556,9 @@ dialog p {
   .filters {
     gap: 8px 11px;
     padding: 3px 18px 15px;
+  }
+  .history-filter-panel {
+    margin: 12px 4px 16px;
   }
   .filters > div {
     flex-basis: calc(50% - 12px);

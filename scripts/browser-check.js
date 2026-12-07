@@ -133,6 +133,45 @@ try {
   await wait(
     "!document.getElementById('finance-view').hidden && !document.getElementById('entry-fields').disabled",
   );
+  await evaluate("document.getElementById('filter-type').value='income'");
+  assert.equal(
+    await evaluate("!document.querySelector('.history-filter-panel').open"),
+    true,
+    "Filter panel should start collapsed",
+  );
+  assert.equal(
+    await evaluate(
+      "document.querySelector('.history-filter-panel > summary').innerText.trim()",
+    ),
+    "Show filters",
+  );
+  await evaluate(
+    "document.querySelector('.history-filter-panel > summary').click()",
+  );
+  assert.equal(
+    await evaluate(
+      "document.querySelector('.history-filter-panel').open && document.getElementById('filter-type').value==='income'",
+    ),
+    true,
+    "Show filters should restore controls without clearing selections",
+  );
+  assert.equal(
+    await evaluate(
+      "document.querySelector('.history-filter-panel > summary').innerText.trim()",
+    ),
+    "Hide filters",
+  );
+  await evaluate(
+    "document.querySelector('.history-filter-panel > summary').click()",
+  );
+  assert.equal(
+    await evaluate(
+      "!document.querySelector('.history-filter-panel').open && document.querySelector('.history-filter-panel > summary').innerText.trim()==='Show filters'",
+    ),
+    true,
+    "Hide filters should collapse the filter panel",
+  );
+  await evaluate("document.getElementById('filter-type').value=''");
   assert.equal(
     await evaluate(
       "getComputedStyle(document.getElementById('recent-transactions-title')).fontSize",
