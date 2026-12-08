@@ -1,4 +1,9 @@
-﻿export function inventoryStockStatus(item) {
+﻿import { createFlashMessage } from "./flash-message.js";
+
+export const RECORDED_SALES_WARNING =
+  "This item has recorded sales. Keep it for sale history, or delete its sales first to restore stock.";
+
+export function inventoryStockStatus(item) {
   if (item.quantity === 0) return "Out of stock";
   if (item.quantity <= (item.low_stock_threshold ?? 5)) return "Low stock";
   return "In stock";
@@ -15,10 +20,9 @@ export function createInventory({
     editingId = null,
     mutating = false,
     generation = 0;
-  const notice = (text, error = false) => {
-    $("inventory-message").textContent = text;
-    $("inventory-message").className = error ? "error" : "";
-  };
+  const notice = createFlashMessage($("inventory-message"), {
+    dismissibleError: (text) => text === RECORDED_SALES_WARNING,
+  });
   function resetForm() {
     editingId = null;
     $("inventory-form").reset();
