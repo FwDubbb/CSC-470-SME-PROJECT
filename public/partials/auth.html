@@ -64,24 +64,42 @@
     />
 
     <label for="password">Password</label>
-    <input
-      id="password"
-      type="password"
-      autocomplete="current-password"
-      maxlength="128"
-      required
-    />
+    <div class="password-field">
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        maxlength="128"
+        required
+      />
+      <button
+        type="button"
+        class="password-visibility"
+        data-password-toggle="password"
+        data-password-label="password"
+        aria-label="Show password"
+      >Show</button>
+    </div>
 
     <div id="signup-confirm" hidden>
       <label for="signup-confirm-password">Confirm password</label>
-      <input
-        id="signup-confirm-password"
-        type="password"
-        autocomplete="new-password"
-        minlength="15"
-        maxlength="128"
-        disabled
-      />
+      <div class="password-field">
+        <input
+          id="signup-confirm-password"
+          type="password"
+          autocomplete="new-password"
+          minlength="15"
+          maxlength="128"
+          disabled
+        />
+        <button
+          type="button"
+          class="password-visibility"
+          data-password-toggle="signup-confirm-password"
+          data-password-label="confirmation password"
+          aria-label="Show confirmation password"
+        >Show</button>
+      </div>
     </div>
 
     <button id="login-button" class="primary" disabled>Sign in</button>

@@ -1094,6 +1094,29 @@ dialog p {
   font-size: 12px;
   background: #fafbff;
 }
+.login-panel .password-field {
+  position: relative;
+}
+.login-panel .password-field input {
+  padding-right: 72px;
+}
+.login-panel .password-visibility {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px;
+  min-width: 48px;
+  cursor: pointer;
+}
+.login-panel .password-visibility:hover {
+  text-decoration: underline;
+}
 .login-panel .primary {
   min-height: 45px;
   margin-top: 28px;
