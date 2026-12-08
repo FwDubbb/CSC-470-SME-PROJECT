@@ -8,7 +8,7 @@ Tallyroom is a web app for small businesses to track finances and inventory in o
 - Record inventory sales that update stock and add income
 - Filter and search transactions; view totals and reports
 - Export matching transactions to CSV
-- Manage inventory items, quantities, and prices
+- Manage inventory items, quantities, prices, and per-item low-stock thresholds
 - Sign in with an individual account
 
 ## How to use
@@ -16,7 +16,7 @@ Tallyroom is a web app for small businesses to track finances and inventory in o
 1. Open Tallyroom and create an account or sign in.
 2. Record income or expenses from the transaction form.
 3. Use the transaction filters to find entries, review totals and reports, or export a CSV.
-4. Add and manage stock in **Inventory**. To record a sale tied to stock, select the inventory sale option in the transaction form.
+4. Add and manage stock in **Inventory**. Each item has a low-stock threshold (default: 5 units) that you can change when adding or editing it. A quantity of 0 is always out of stock; positive quantities at or below the threshold are low. Set the threshold to 0 to disable low-stock warnings for positive stock. Reports uses the same thresholds. To record a sale tied to stock, select the inventory sale option in the transaction form.
 5. Use the account controls to change your password or sign out.
 
 ## Run locally

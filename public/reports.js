@@ -315,8 +315,8 @@ export function createReports({ api, money }) {
     const { items, units, value, lowStock, outOfStock } = data.stock;
     $("report-stock-value").textContent = money(value);
     const statuses = [
-      ["Healthy · 6+ units", items - lowStock - outOfStock, "#27a69a"],
-      ["Low · 1–5 units", lowStock, "#ee9965"],
+      ["Healthy · above threshold", items - lowStock - outOfStock, "#27a69a"],
+      ["Low · at or below threshold", lowStock, "#ee9965"],
       ["Out of stock", outOfStock, "#cc69a0"],
     ];
     const meter = chart(
@@ -343,7 +343,7 @@ export function createReports({ api, money }) {
     }
     $("report-stock-meter").replaceChildren(meter);
     $("report-stock-note").textContent = items
-      ? `${units.toLocaleString()} units across ${items} items. ${lowStock + outOfStock ? `${lowStock + outOfStock} items may need restocking.` : "All items have more than 5 units."}`
+      ? `${units.toLocaleString()} units across ${items} items. ${lowStock + outOfStock ? `${lowStock + outOfStock} items may need restocking.` : "All items are above their low-stock thresholds."}`
       : "Add inventory items to see your stock health here.";
   }
 

@@ -687,6 +687,21 @@
                     value="0"
                     required
                   />
+                  <label for="item-threshold">Low stock threshold (units)</label>
+                  <input
+                    id="item-threshold"
+                    type="number"
+                    min="0"
+                    max="1000000"
+                    step="1"
+                    value="5"
+                    required
+                    aria-describedby="item-threshold-help"
+                  />
+                  <p id="item-threshold-help" class="field-help">
+                    Warn when stock is at or below this number. Set to 0 to disable
+                    low-stock warnings for items still in stock.
+                  </p>
                   <label for="item-price">Unit price (USD)</label>
                   <input
                     id="item-price"
