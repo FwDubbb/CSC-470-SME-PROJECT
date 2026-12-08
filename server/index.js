@@ -25,6 +25,7 @@ const files = {
   "/password-visibility.js": ["password-visibility.js", "text/javascript"],
   "/inventory.js": ["inventory.js", "text/javascript"],
   "/reports.js": ["reports.js", "text/javascript"],
+  "/section-nav.js": ["section-nav.js", "text/javascript"],
   "/styles.css": ["styles.css", "text/css"],
 };
 function respond(res, status, body) {
