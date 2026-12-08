@@ -711,8 +711,3 @@ $("today-label").textContent = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
   year: "numeric",
 }).format(new Date());
-for (const link of document.querySelectorAll(".section-nav a"))
-  link.addEventListener("click", () => {
-    for (const item of document.querySelectorAll(".section-nav a"))
-      item.classList.toggle("active", item === link);
-  });
