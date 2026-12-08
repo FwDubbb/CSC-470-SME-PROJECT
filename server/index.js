@@ -22,6 +22,7 @@ const publicDirectory = new URL("../public/", import.meta.url);
 const files = {
   "/": ["index.html", "text/html"],
   "/app.js": ["app.js", "text/javascript"],
+  "/password-visibility.js": ["password-visibility.js", "text/javascript"],
   "/inventory.js": ["inventory.js", "text/javascript"],
   "/reports.js": ["reports.js", "text/javascript"],
   "/styles.css": ["styles.css", "text/css"],

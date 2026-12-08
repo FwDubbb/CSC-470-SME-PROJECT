@@ -1,6 +1,8 @@
 import { createInventory } from "./inventory.js";
 import { createReports } from "./reports.js";
+import { setupPasswordVisibility } from "./password-visibility.js";
 const $ = (id) => document.getElementById(id);
+const resetPasswordVisibility = setupPasswordVisibility(document);
 const form = $("transaction-form");
 const money = (cents) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
@@ -449,6 +451,7 @@ async function initialize() {
   }
 }
 function setAuthMode(createAccount) {
+  resetPasswordVisibility();
   signupMode = createAccount;
   $("auth-signin").setAttribute("aria-pressed", String(!createAccount));
   $("auth-signup").setAttribute("aria-pressed", String(createAccount));
@@ -469,6 +472,7 @@ function setAuthMode(createAccount) {
   $("setup-note").hidden = !createAccount;
 }
 function showLogin(text = "") {
+  resetPasswordVisibility();
   authGeneration++;
   authenticated = false;
   reports.clear();
