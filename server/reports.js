@@ -43,7 +43,7 @@ export function reports(db, userId, year) {
     SELECT COUNT(*) items, COALESCE(SUM(quantity),0) units,
       COALESCE(SUM(quantity*unit_price_cents),0) value,
       COALESCE(SUM(CASE WHEN quantity=0 THEN 1 ELSE 0 END),0) outOfStock,
-      COALESCE(SUM(CASE WHEN quantity BETWEEN 1 AND 5 THEN 1 ELSE 0 END),0) lowStock
+      COALESCE(SUM(CASE WHEN quantity > 0 AND quantity <= low_stock_threshold THEN 1 ELSE 0 END),0) lowStock
     FROM inventory WHERE user_id=?
   `,
     )

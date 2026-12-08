@@ -1,4 +1,10 @@
-﻿export function createInventory({
+﻿export function inventoryStockStatus(item) {
+  if (item.quantity === 0) return "Out of stock";
+  if (item.quantity <= (item.low_stock_threshold ?? 5)) return "Low stock";
+  return "In stock";
+}
+
+export function createInventory({
   api,
   money,
   onChange = () => {},
@@ -16,6 +22,7 @@
   function resetForm() {
     editingId = null;
     $("inventory-form").reset();
+    $("item-threshold").value = "5";
     $("inventory-form-title").textContent = "Add an item";
     $("inventory-save").textContent = "Add item";
     $("inventory-cancel").hidden = true;
@@ -48,8 +55,16 @@
       }
       const status = document.createElement("td"),
         badge = document.createElement("span");
-      badge.className = "badge" + (item.quantity === 0 ? " expense" : "");
-      badge.textContent = item.quantity === 0 ? "Out of stock" : "In stock";
+      const stockStatus = inventoryStockStatus(item);
+      badge.className =
+        "badge" +
+        (stockStatus === "Out of stock"
+          ? " expense"
+          : stockStatus === "Low stock"
+            ? " low-stock"
+            : "");
+      badge.textContent = stockStatus;
+      badge.title = `Low stock threshold: ${item.low_stock_threshold ?? 5} units`;
       status.append(badge);
       row.append(status);
       const cell = document.createElement("td"),
@@ -104,6 +119,7 @@
     editingId = item.id;
     $("item-name").value = item.name;
     $("item-quantity").value = item.quantity;
+    $("item-threshold").value = item.low_stock_threshold ?? 5;
     $("item-price").value = (item.unit_price_cents / 100).toFixed(2);
     $("inventory-form-title").textContent = "Edit item";
     $("inventory-save").textContent = "Save item";
@@ -144,6 +160,7 @@
       payload = {
         name: $("item-name").value,
         quantity: Number($("item-quantity").value),
+        low_stock_threshold: Number($("item-threshold").value),
         unit_price: $("item-price").value,
       };
     busy(true);

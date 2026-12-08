@@ -22,6 +22,7 @@ const inventoryTable = (name) => `CREATE TABLE ${name} (
   name TEXT NOT NULL COLLATE NOCASE CHECK(length(name) BETWEEN 1 AND 100),
   quantity INTEGER NOT NULL CHECK(typeof(quantity)='integer' AND quantity BETWEEN 0 AND 1000000),
   unit_price_cents INTEGER NOT NULL CHECK(typeof(unit_price_cents)='integer' AND unit_price_cents BETWEEN 0 AND 999999999),
+  low_stock_threshold INTEGER NOT NULL DEFAULT 5 CHECK(typeof(low_stock_threshold)='integer' AND low_stock_threshold BETWEEN 0 AND 1000000),
   UNIQUE(user_id,name)
 )`;
 export const pendingUsername = "[legacy pending]";
@@ -97,9 +98,18 @@ export function initializeSchema(db) {
         );
       }
     }
+    // Existing accounts retain a five-unit threshold until customized.
+    if (
+      !db
+        .prepare("PRAGMA table_info(inventory)")
+        .all()
+        .some((column) => column.name === "low_stock_threshold")
+    )
+      db.exec(`ALTER TABLE inventory ADD COLUMN low_stock_threshold INTEGER NOT NULL
+        DEFAULT 5 CHECK(typeof(low_stock_threshold)='integer' AND low_stock_threshold BETWEEN 0 AND 1000000)`);
     if (legacyUsers) db.exec("DELETE FROM sessions");
     db.exec(
-      "CREATE INDEX IF NOT EXISTS transactions_owner_date ON transactions(user_id,date DESC,id DESC); PRAGMA user_version=3",
+      "CREATE INDEX IF NOT EXISTS transactions_owner_date ON transactions(user_id,date DESC,id DESC); PRAGMA user_version=4",
     );
     if (db.prepare("PRAGMA foreign_key_check").all().length)
       throw new Error(

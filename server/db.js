@@ -21,7 +21,17 @@ export function openDatabase(filename) {
         "SELECT name FROM sqlite_master WHERE type='table' AND name='transactions'",
       )
       .get();
+    const oldInventory = db
+      .prepare(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name='inventory'",
+      )
+      .get();
     const needsMigration =
+      (oldInventory &&
+        !db
+          .prepare("PRAGMA table_info(inventory)")
+          .all()
+          .some((column) => column.name === "low_stock_threshold")) ||
       (oldUsers && /CHECK\s*\(\s*id\s*=\s*1\s*\)/i.test(oldUsers.sql)) ||
       (oldTransactions &&
         !db

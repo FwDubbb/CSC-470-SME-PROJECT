@@ -327,14 +327,19 @@ export function createApp(
         (req.method === "POST" && url.pathname === "/api/inventory") ||
         (req.method === "PUT" && inventoryMatch)
       ) {
-        const item = validateInventory(await readBody(req));
         const id = inventoryMatch ? Number(inventoryMatch[1]) : null;
-        if (
-          id &&
-          !db
-            .prepare("SELECT id FROM inventory WHERE id=? AND user_id=?")
-            .get(id, session.user_id)
-        )
+        const existing = id
+          ? db
+              .prepare(
+                "SELECT id,low_stock_threshold FROM inventory WHERE id=? AND user_id=?",
+              )
+              .get(id, session.user_id)
+          : null;
+        const item = validateInventory(
+          await readBody(req),
+          existing?.low_stock_threshold ?? 5,
+        );
+        if (id && !existing)
           return respond(res, 404, { error: "Inventory item not found." });
         const duplicate = db
           .prepare(
@@ -348,11 +353,12 @@ export function createApp(
           });
         if (id) {
           db.prepare(
-            "UPDATE inventory SET name=?,quantity=?,unit_price_cents=? WHERE id=? AND user_id=?",
+            "UPDATE inventory SET name=?,quantity=?,unit_price_cents=?,low_stock_threshold=? WHERE id=? AND user_id=?",
           ).run(
             item.name,
             item.quantity,
             item.unit_price_cents,
+            item.low_stock_threshold,
             id,
             session.user_id,
           );
@@ -360,13 +366,14 @@ export function createApp(
         }
         const result = db
           .prepare(
-            "INSERT INTO inventory(user_id,name,quantity,unit_price_cents) VALUES (?,?,?,?)",
+            "INSERT INTO inventory(user_id,name,quantity,unit_price_cents,low_stock_threshold) VALUES (?,?,?,?,?)",
           )
           .run(
             session.user_id,
             item.name,
             item.quantity,
             item.unit_price_cents,
+            item.low_stock_threshold,
           );
         return respond(res, 201, {
           id: Number(result.lastInsertRowid),
