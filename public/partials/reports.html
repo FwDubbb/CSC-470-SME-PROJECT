@@ -1,0 +1,126 @@
+<section id="reports-section" class="reports" aria-labelledby="reports-title">
+  <header class="reports-heading">
+    <div>
+      <h2 id="reports-title" class="section-title">Monthly Reports</h2>
+    </div>
+    <div class="report-controls">
+      <div>
+        <label for="report-month">Focus month</label>
+        <select id="report-month"></select>
+      </div>
+      <div>
+        <label for="report-year">Year</label>
+        <select id="report-year"></select>
+      </div>
+    </div>
+  </header>
+
+  <div id="report-status" role="status" aria-live="polite"></div>
+  <button id="report-retry" type="button" class="secondary" hidden>
+    Retry reports
+  </button>
+  <div id="report-content" hidden>
+    <div class="report-metrics">
+      <article class="report-metric report-net">
+        <span>Net Cash Flow</span>
+        <strong id="report-net">—</strong>
+        <small id="report-net-note">Income minus expenses</small>
+      </article>
+
+      <article class="report-metric">
+        <span><i class="report-key report-income-key"></i>Money in</span>
+        <strong id="report-income">—</strong>
+        <small id="report-income-note"></small>
+      </article>
+
+      <article class="report-metric">
+        <span><i class="report-key report-expense-key"></i>Money out</span>
+        <strong id="report-expenses">—</strong>
+        <small id="report-expense-note"></small>
+      </article>
+
+      <article class="report-metric">
+        <span>Income retained</span>
+        <strong id="report-retained">—</strong>
+        <small>Net cash flow ÷ income; not a profit margin</small>
+      </article>
+    </div>
+
+    <div class="report-grid">
+      <article class="report-card report-wide">
+        <div class="report-card-heading">
+          <div>
+            <h3>Income vs. Expenses</h3>
+          </div>
+          <div class="report-legend">
+            <span><i class="report-key report-income-key"></i>Income</span>
+            <span><i class="report-key report-expense-key"></i>Expenses</span>
+          </div>
+        </div>
+        <p class="report-caption">
+          Choose a month below to explore its details. Hover or focus a bar for
+          exact amounts.
+        </p>
+        <div class="report-chart-scroll"><div id="report-bars"></div></div>
+        <p class="report-scroll-hint">Swipe the chart to see all 12 months.</p>
+        <p id="report-year-summary" class="report-footnote"></p>
+      </article>
+
+      <article class="report-card">
+        <h3>Expense Breakdown <span id="report-mix-month"></span></h3>
+        <div id="report-donut" class="report-donut"></div>
+        <ul id="report-category-list" class="report-category-list"></ul>
+      </article>
+
+      <article class="report-card report-wide">
+        <h3>Cumulative Net Cash Flow</h3>
+        <p class="report-caption">
+          Running income minus expenses from January. This is not your bank
+          balance.
+        </p>
+        <div class="report-chart-scroll"><div id="report-line"></div></div>
+        <p class="report-scroll-hint">Swipe the chart to see all 12 months.</p>
+      </article>
+
+      <article class="report-card report-stock">
+        <h3>Stock pulse</h3>
+        <strong id="report-stock-value">—</strong>
+        <p class="report-caption">
+          Potential sales value at current unit prices, not inventory cost or
+          earned income.
+        </p>
+        <div id="report-stock-meter" class="report-stock-meter"></div>
+        <ul id="report-stock-list" class="report-stock-list"></ul>
+        <p id="report-stock-note" class="report-footnote"></p>
+        <a href="#inventory-section">Manage inventory</a>
+      </article>
+    </div>
+
+    <details class="report-data">
+      <summary>View monthly numbers</summary>
+      <div class="table-scroll">
+        <table>
+          <caption id="report-table-caption">
+            Monthly report in USD
+          </caption>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Income</th>
+              <th>Expenses</th>
+              <th>Net cash flow</th>
+              <th>Records</th>
+            </tr>
+          </thead>
+          <tbody id="report-table"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <p class="report-footnote">
+      Reports include all your recorded transactions for the selected year,
+      including future-dated entries. Transaction search filters do not affect
+      reports. Stock shows current quantities.
+    </p>
+  </div>
+</section>

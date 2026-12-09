@@ -107,6 +107,7 @@ select:focus {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  margin-top: 85.3px;
 }
 .section-nav a {
   display: flex;
@@ -328,7 +329,13 @@ p {
   display: grid;
   grid-template-columns: 1.15fr 1fr 1fr;
   gap: 15px;
-  margin-bottom: 33px;
+  margin-bottom: 96px;
+}
+.overview-section .totals {
+  margin-bottom: 24px;
+}
+.overview-recent {
+  margin-bottom: 192px;
 }
 .totals article {
   background: white;
@@ -443,6 +450,12 @@ h3 {
   grid-template-columns: minmax(0, 1fr) 285px;
   gap: 20px;
   align-items: start;
+}
+.history-column {
+  min-width: 0;
+}
+.history-column > .section-head {
+  padding: 0 0 14px;
 }
 .workspace .history {
   order: 0;
@@ -628,12 +641,47 @@ button:disabled {
 .filters .search-filter {
   flex-basis: 100%;
 }
+.history-filter-panel {
+  margin: 14px 7px 18px;
+  padding: 13px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f9f9fd;
+}
+.history-filter-panel > summary {
+  display: flex;
+  justify-content: flex-end;
+  cursor: pointer;
+  padding: 0 14px 8px;
+  list-style: none;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 500;
+}
+.history-filter-panel > summary::-webkit-details-marker {
+  display: none;
+}
+.history-filter-panel[open] .filter-toggle-show,
+.history-filter-panel:not([open]) .filter-toggle-hide {
+  display: none;
+}
+.history-filter-panel > summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.history-filter-panel .filters {
+  padding: 0 14px 12px;
+}
 .history-tools {
   display: flex;
   align-items: center;
   gap: 7px;
   flex-wrap: wrap;
   padding: 0 21px 18px;
+}
+.history-filter-panel .history-tools {
+  padding: 0 14px 14px;
 }
 .history-tools label {
   font-size: 9px;
@@ -852,8 +900,8 @@ tbody tr:hover {
   background: #fcfcff;
 }
 .inventory-section {
-  padding-top: 38px;
-  margin-top: 36px;
+  padding-top: 48px;
+  margin-top: 48px;
   border-top: 1px solid #dfe2ec;
   scroll-margin-top: 85px;
 }
@@ -1215,6 +1263,9 @@ dialog p {
   .section-head {
     padding-inline: 17px;
   }
+  .history-filter-panel {
+    margin-inline: 4px;
+  }
   .filters,
   .history-tools {
     padding-inline: 17px;
@@ -1255,6 +1306,7 @@ dialog p {
   }
   .workspace {
     grid-template-columns: 1fr;
+    gap: 40px;
   }
   .workspace .entry {
     position: static;
@@ -1378,6 +1430,7 @@ dialog p {
     flex-direction: row;
     gap: 8px;
     width: 100%;
+    margin-top: 0;
   }
   .section-nav a {
     font-size: 10px;
@@ -1471,7 +1524,10 @@ dialog p {
   .totals {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-bottom: 27px;
+    margin-bottom: 54px;
+  }
+  .overview-recent {
+    margin-bottom: 108px;
   }
   .totals .balance {
     grid-column: 1/-1;
@@ -1508,7 +1564,7 @@ dialog p {
     font-size: 8px;
   }
   .workspace {
-    gap: 16px;
+    gap: 32px;
   }
   .section-head {
     padding: 20px 18px 0;
@@ -1540,6 +1596,9 @@ dialog p {
   .filters {
     gap: 8px 11px;
     padding: 3px 18px 15px;
+  }
+  .history-filter-panel {
+    margin: 12px 4px 16px;
   }
   .filters > div {
     flex-basis: calc(50% - 12px);
@@ -1599,7 +1658,7 @@ dialog p {
     font-size: 8px;
   }
   .inventory-section {
-    margin-top: 29px;
+    margin-top: 58px;
     padding-top: 27px;
     scroll-margin-top: 128px;
   }
@@ -1850,7 +1909,7 @@ th {
 }
 .reports {
   padding-bottom: 36px;
-  margin-bottom: 36px;
+  margin-bottom: 96px;
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 90px;
   color: var(--ink);
@@ -1870,16 +1929,13 @@ th {
   font-weight: 700;
   margin: 0 0 10px;
 }
-.reports-heading h2 {
+h2.section-title {
   font-family: Bahnschrift, "Segoe UI Variable Display", "Segoe UI", sans-serif;
   font-size: 40px;
   font-weight: 600;
   letter-spacing: -1.6px;
   line-height: 1.1;
   margin: 0;
-}
-.reports-heading h2 span {
-  color: var(--blue);
 }
 .reports-heading p:last-child {
   margin-bottom: 0;
@@ -2168,7 +2224,7 @@ th {
   font-size: 11px;
 }
 @media (min-width: 1600px) {
-  .reports-heading h2 {
+  h2.section-title {
     font-size: 46px;
   }
   .report-metric strong,
@@ -2177,7 +2233,7 @@ th {
   }
 }
 @media (max-width: 1200px) {
-  .reports-heading h2 {
+  h2.section-title {
     font-size: 34px;
   }
   .report-metric strong,
@@ -2202,7 +2258,7 @@ th {
   .reports {
     scroll-margin-top: 130px;
   }
-  .reports-heading h2 {
+  h2.section-title {
     font-size: 30px;
   }
   .reports-heading p:last-child {

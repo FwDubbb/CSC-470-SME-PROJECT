@@ -27,6 +27,21 @@ const files = {
   "/reports.js": ["reports.js", "text/javascript"],
   "/section-nav.js": ["section-nav.js", "text/javascript"],
   "/styles.css": ["styles.css", "text/css"],
+  "/partials/navigation.html": ["partials/navigation.html", "text/html"],
+  "/partials/topbar.html": ["partials/topbar.html", "text/html"],
+  "/partials/auth.html": ["partials/auth.html", "text/html"],
+  "/partials/reports.html": ["partials/reports.html", "text/html"],
+  "/partials/overview.html": ["partials/overview.html", "text/html"],
+  "/partials/transaction-form.html": [
+    "partials/transaction-form.html",
+    "text/html",
+  ],
+  "/partials/transaction-history.html": [
+    "partials/transaction-history.html",
+    "text/html",
+  ],
+  "/partials/inventory.html": ["partials/inventory.html", "text/html"],
+  "/partials/dialogs.html": ["partials/dialogs.html", "text/html"],
 };
 function respond(res, status, body) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });

@@ -62,9 +62,3 @@ export function setupScrollAwareNavigation(doc, win) {
   win.addEventListener('resize', scheduleUpdate);
   return scheduleUpdate;
 }
-
-// The script is loaded independently from app.js so navigation keeps working
-// even if page content is refreshed without changing the current route.
-if (typeof document !== "undefined" && typeof window !== "undefined") {
-  setupScrollAwareNavigation(document, window);
-}
