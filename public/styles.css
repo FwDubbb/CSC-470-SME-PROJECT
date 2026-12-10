@@ -92,13 +92,13 @@ select:focus {
 .brand-note {
   display: block;
   letter-spacing: 1.1px;
-  font-size: 7px;
+  font-size: 8.75px;
   font-weight: 500;
   color: #a6a8a9;
   margin-top: 5px;
 }
 .nav-label {
-  font-size: 9px;
+  font-size: 11.25px;
   letter-spacing: 1.6px;
   color: #9b9d9f;
   margin: 55px 12px 15px;
@@ -114,7 +114,7 @@ select:focus {
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  font-size: 12px;
+  font-size: 15px;
   color: #c7c8c8;
   padding: 13px 12px;
   border-radius: 9px;
@@ -135,7 +135,7 @@ select:focus {
   color: #fff;
 }
 .nav-number {
-  font-size: 9px;
+  font-size: 11.25px;
   margin-left: auto;
   color: #9c9e9f;
 }
@@ -149,7 +149,7 @@ select:focus {
   color: #292a2c;
   padding: 13px 8px;
   border-radius: 7px;
-  font-size: 11px;
+  font-size: 13.75px;
   font-weight: 700;
   margin-top: 28px;
 }
@@ -166,14 +166,14 @@ select:focus {
 .sidebar-note p {
   color: #fff;
   font-family: inherit;
-  font-size: 22px;
+  font-size: 27.5px;
   line-height: 1.3;
   letter-spacing: -0.5px;
   margin: 4px 0 12px;
 }
 .sidebar-note small {
   color: #b5b6b7;
-  font-size: 11px;
+  font-size: 13.75px;
   line-height: 1.8;
 }
 .sidebar-bottom {
@@ -182,7 +182,7 @@ select:focus {
   gap: 7px;
   color: #858789;
   letter-spacing: 1.1px;
-  font-size: 7px;
+  font-size: 8.75px;
   margin-top: 20px;
 }
 .status-dot {
@@ -208,7 +208,7 @@ select:focus {
   margin-left: 236px;
 }
 .breadcrumb {
-  font-size: 11px;
+  font-size: 13.75px;
   color: #898b8d;
   display: flex;
   gap: 14px;
@@ -236,18 +236,18 @@ select:focus {
   border-radius: 50%;
   background: #f1f1ef;
   color: #65686a;
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 .single {
-  font-size: 11px;
+  font-size: 13.75px;
   color: #686a6c;
   max-width: 120px;
   text-overflow: ellipsis;
   overflow: hidden;
 }
 #account-controls button {
-  font-size: 10px;
+  font-size: 12.5px;
   min-height: 31px;
   padding: 7px 10px;
   background: #fff;
@@ -274,7 +274,7 @@ main {
   scroll-margin-top: 100px;
 }
 .eyebrow {
-  font-size: 9px !important;
+  font-size: 11.25px !important;
   font-weight: 700;
   letter-spacing: 1.8px;
   color: #9b9d9f !important;
@@ -292,7 +292,7 @@ main {
   color: var(--accent);
 }
 p {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -307,7 +307,7 @@ p {
   flex-shrink: 0;
 }
 .today-label {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #858789;
 }
 .action-link {
@@ -319,7 +319,7 @@ p {
   width: auto !important;
   margin: 0 !important;
   padding: 13px 17px !important;
-  font-size: 11px !important;
+  font-size: 13.75px !important;
 }
 .action-link svg {
   width: 16px;
@@ -361,7 +361,7 @@ p {
   display: grid;
   place-items: center;
   content: "\2197";
-  font-size: 18px;
+  font-size: 22.5px;
 }
 .totals article:last-child:after {
   content: "\2198";
@@ -390,13 +390,13 @@ p {
   color: #fff;
 }
 .totals article > span {
-  font-size: 11px;
+  font-size: 13.75px;
   font-weight: 600;
   line-height: 30px;
 }
 .totals strong {
   font-family: inherit;
-  font-size: 35px;
+  font-size: 43.75px;
   letter-spacing: -1.2px;
   font-weight: 500;
   overflow-wrap: anywhere;
@@ -404,7 +404,7 @@ p {
   position: relative;
 }
 .totals small {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #909294;
 }
 .balance small {
@@ -421,7 +421,7 @@ p {
 }
 .workspace-heading .eyebrow {
   margin-bottom: 7px;
-  font-size: 8px !important;
+  font-size: 10px !important;
 }
 h2,
 h3 {
@@ -437,7 +437,7 @@ h3 {
   font-size: 15px;
 }
 .currency {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #858789;
   white-space: nowrap;
 }
@@ -491,7 +491,7 @@ h3 {
   font-size: 16px;
 }
 .section-head p {
-  font-size: 10px;
+  font-size: 12.5px;
   margin: 7px 0 0;
 }
 .history-heading {
@@ -501,7 +501,7 @@ h3 {
   gap: 12px;
 }
 .count {
-  font-size: 9px;
+  font-size: 11.25px;
   color: #6e7072;
   white-space: nowrap;
   border: 1px solid var(--line);
@@ -520,7 +520,7 @@ fieldset {
   min-width: 0;
 }
 label {
-  font-size: 10px;
+  font-size: 12.5px;
   display: block;
   font-weight: 600;
   color: #686a6c;
@@ -534,7 +534,7 @@ select {
   min-height: 39px;
   padding: 10px;
   background: #fff;
-  font-size: 11px;
+  font-size: 13.75px;
   color: var(--ink);
   max-width: 100%;
 }
@@ -546,7 +546,7 @@ input[type="number"] {
 }
 #amount {
   font-family: inherit;
-  font-size: 25px;
+  font-size: 31.25px;
   padding: 12px;
   min-height: 54px;
   background: #fff;
@@ -567,7 +567,7 @@ input[type="radio"] {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  font-size: 10px;
+  font-size: 12.5px;
   margin: 0;
   padding: 8px;
   flex: 1;
@@ -588,7 +588,7 @@ button {
   border: 1px solid transparent;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 13.75px;
   font-weight: 600;
   min-height: 37px;
   padding: 9px 12px;
@@ -630,11 +630,11 @@ button:disabled {
   min-width: 0;
 }
 .filters label {
-  font-size: 9px;
+  font-size: 11.25px;
 }
 .filters select,
 .filters input {
-  font-size: 10px;
+  font-size: 12.5px;
   padding: 8px;
   min-height: 35px;
 }
@@ -655,7 +655,7 @@ button:disabled {
   padding: 0 14px 8px;
   list-style: none;
   color: var(--accent);
-  font-size: 15px;
+  font-size: 18.75px;
   font-weight: 500;
 }
 .history-filter-panel > summary::-webkit-details-marker {
@@ -684,20 +684,20 @@ button:disabled {
   padding: 0 14px 14px;
 }
 .history-tools label {
-  font-size: 9px;
+  font-size: 11.25px;
   margin: 0;
 }
 .history-tools select {
   width: auto;
   flex: 1;
   min-width: 100px;
-  font-size: 10px;
+  font-size: 12.5px;
   min-height: 33px;
   padding: 7px;
 }
 .history-tools button {
   min-height: 33px;
-  font-size: 9px;
+  font-size: 11.25px;
   padding: 7px 9px;
 }
 .history-tools #export {
@@ -714,19 +714,19 @@ button:disabled {
   gap: 16px;
   flex-wrap: wrap;
   align-items: center;
-  font-size: 9px;
+  font-size: 11.25px;
 }
 .period-overview > div {
   flex: 1;
   min-width: 100px;
 }
 .period-overview > div > strong {
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 650;
 }
 .period-overview small {
   display: block;
-  font-size: 8px;
+  font-size: 10px;
   color: #a0a2a3;
   margin-top: 4px;
 }
@@ -736,7 +736,7 @@ button:disabled {
 .period-overview b {
   display: block;
   color: #66686a;
-  font-size: 12px;
+  font-size: 15px;
   margin-top: 5px;
   font-variant-numeric: tabular-nums;
 }
@@ -751,7 +751,7 @@ table {
   white-space: nowrap;
 }
 th {
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   color: #a0a2a3;
@@ -763,7 +763,7 @@ th {
 td {
   padding: 17px 12px;
   border-bottom: 1px solid #f1f1ef;
-  font-size: 10px;
+  font-size: 12.5px;
   color: #707274;
 }
 td:first-child,
@@ -783,7 +783,7 @@ tbody tr:hover {
 }
 .date {
   display: block;
-  font-size: 9px;
+  font-size: 11.25px;
   margin-top: 5px;
   color: #a3a5a6;
 }
@@ -793,7 +793,7 @@ tbody tr:hover {
   border-radius: 4px;
   background: #eaf6f3;
   color: #347e73;
-  font-size: 9px;
+  font-size: 11.25px;
   padding: 5px 7px;
 }
 .badge:before {
@@ -831,7 +831,7 @@ tbody tr:hover {
 .actions button {
   padding: 5px;
   min-height: 29px;
-  font-size: 9px;
+  font-size: 11.25px;
   color: #7a7c7e;
   background: transparent;
 }
@@ -853,7 +853,7 @@ tbody tr:hover {
   border-radius: 12px;
   background: #f2f2f0;
   color: var(--accent);
-  font-size: 25px;
+  font-size: 31.25px;
   margin: 0 auto 15px;
 }
 .empty h3 {
@@ -862,7 +862,7 @@ tbody tr:hover {
   font-weight: 500;
 }
 .empty p {
-  font-size: 11px;
+  font-size: 13.75px;
   color: #a0a2a3;
 }
 .pagination {
@@ -872,26 +872,26 @@ tbody tr:hover {
   justify-content: center;
   flex-wrap: wrap;
   padding: 16px;
-  font-size: 9px;
+  font-size: 11.25px;
   color: #a0a2a3;
 }
 .pagination button {
-  font-size: 9px;
+  font-size: 11.25px;
   min-height: 30px;
   padding: 6px 10px;
 }
 .pagination label {
-  font-size: 9px;
+  font-size: 11.25px;
   margin: 0 0 0 5px;
 }
 .pagination select {
   width: 58px;
   min-height: 30px;
   padding: 5px;
-  font-size: 9px;
+  font-size: 11.25px;
 }
 .history-foot {
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1.8;
   padding: 13px 21px;
   margin: 0;
@@ -948,7 +948,7 @@ tbody tr:hover {
   border: 1px solid #cce7df;
   padding: 12px 15px;
   border-radius: 7px;
-  font-size: 11px;
+  font-size: 13.75px;
   margin-bottom: 18px;
 }
 #message.error,
@@ -964,7 +964,7 @@ tbody tr:hover {
 #item-threshold-help {
   margin: -4px 0 12px;
   color: #7c7e80;
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.5;
 }
 footer {
@@ -974,7 +974,7 @@ footer {
   border-top: 1px solid #e6e6e4;
   margin-top: 33px;
   padding-top: 21px;
-  font-size: 9px;
+  font-size: 11.25px;
   color: #a6a8a9;
 }
 footer b {
@@ -997,7 +997,7 @@ dialog h2 {
   font-size: 22px;
 }
 dialog p {
-  font-size: 12px;
+  font-size: 15px;
 }
 .dialog-actions {
   display: flex;
@@ -1069,7 +1069,7 @@ dialog p {
 }
 .auth-story .eyebrow {
   color: #d7d8d6 !important;
-  font-size: 8px !important;
+  font-size: 10px !important;
   letter-spacing: 2px;
   margin-top: 45px;
 }
@@ -1087,7 +1087,7 @@ dialog p {
 }
 .auth-description {
   color: #e5e5e3;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.9;
 }
 .auth-tiles {
@@ -1103,7 +1103,7 @@ dialog p {
   border: 1px solid #ffffff35;
   border-radius: 7px;
   padding: 12px;
-  font-size: 10px;
+  font-size: 12.5px;
   color: #f3f3f1;
 }
 .auth-tiles svg {
@@ -1114,7 +1114,7 @@ dialog p {
 .auth-foot {
   position: absolute;
   bottom: 27px;
-  font-size: 9px;
+  font-size: 11.25px;
   color: #dddedc;
 }
 .login-panel {
@@ -1129,7 +1129,7 @@ dialog p {
   padding: 0;
 }
 .login-panel .eyebrow {
-  font-size: 8px !important;
+  font-size: 10px !important;
   color: #8d8f91 !important;
 }
 .login-panel h1 {
@@ -1141,19 +1141,19 @@ dialog p {
   margin: 18px 0 12px;
 }
 .login-panel .section-head > p:last-child {
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.8;
 }
 .login-panel form {
   padding: 15px 0 0;
 }
 .login-panel label {
-  font-size: 11px;
+  font-size: 13.75px;
   margin-top: 22px;
 }
 .login-panel input {
   min-height: 45px;
-  font-size: 12px;
+  font-size: 15px;
   background: #fbfbf9;
 }
 .login-panel .password-field {
@@ -1170,7 +1170,7 @@ dialog p {
   border: 0;
   background: transparent;
   color: var(--accent);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   padding: 10px;
   min-width: 48px;
@@ -1187,12 +1187,12 @@ dialog p {
   border-top: 1px solid var(--line);
   padding-top: 20px;
   margin: 20px 0 0;
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.8;
 }
 .login-panel #login-message {
   color: #af554c;
-  font-size: 11px;
+  font-size: 13.75px;
   margin-bottom: 0;
 }
 .auth-story:before {
@@ -1201,7 +1201,7 @@ dialog p {
   right: 65px;
   top: 45px;
   color: var(--surface-muted);
-  font-size: 32px;
+  font-size: 40px;
   font-weight: 300;
 }
 @media (min-width: 1600px) {
@@ -1215,7 +1215,7 @@ dialog p {
     font-size: 46px;
   }
   .totals strong {
-    font-size: 40px;
+    font-size: 50px;
   }
 }
 @media (max-width: 1200px) {
@@ -1227,7 +1227,7 @@ dialog p {
     font-size: 23px;
   }
   .brand-note {
-    font-size: 6px;
+    font-size: 7.5px;
   }
   .is-authenticated main,
   .is-authenticated .topbar {
@@ -1250,7 +1250,7 @@ dialog p {
     gap: 16px;
   }
   .totals strong {
-    font-size: 30px;
+    font-size: 37.5px;
   }
   .totals article {
     padding: 20px;
@@ -1306,7 +1306,7 @@ dialog p {
     letter-spacing: 0.6px;
   }
   .sidebar-note p {
-    font-size: 20px;
+    font-size: 25px;
   }
   .workspace {
     grid-template-columns: 1fr;
@@ -1353,10 +1353,10 @@ dialog p {
   .optional {
     float: none;
     display: block;
-    font-size: 8px;
+    font-size: 10px;
   }
   .breadcrumb {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .single {
     display: none;
@@ -1374,16 +1374,16 @@ dialog p {
     padding: 17px 14px;
   }
   .totals strong {
-    font-size: 25px;
+    font-size: 31.25px;
   }
   .totals article:after {
     display: none;
   }
   .totals small {
-    font-size: 8px;
+    font-size: 10px;
   }
   .totals article > span {
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 20px;
   }
   .description {
@@ -1393,11 +1393,11 @@ dialog p {
     flex-basis: auto;
   }
   .intro-actions .action-link {
-    font-size: 10px !important;
+    font-size: 12.5px !important;
     padding: 11px !important;
   }
   .today-label {
-    font-size: 9px;
+    font-size: 11.25px;
   }
   .auth-story {
     padding-inline: 10%;
@@ -1437,7 +1437,7 @@ dialog p {
     margin-top: 0;
   }
   .section-nav a {
-    font-size: 10px;
+    font-size: 12.5px;
     color: #a0a2a3;
     padding: 8px 12px;
     min-height: 32px;
@@ -1492,7 +1492,7 @@ dialog p {
     gap: 6px;
   }
   #account-controls button {
-    font-size: 9px;
+    font-size: 11.25px;
     padding: 6px 8px;
     min-height: 29px;
   }
@@ -1505,7 +1505,7 @@ dialog p {
     letter-spacing: -1.2px;
   }
   .intro p:last-child {
-    font-size: 10px;
+    font-size: 12.5px;
     max-width: 230px;
   }
   .intro-actions {
@@ -1516,12 +1516,12 @@ dialog p {
     display: none !important;
   }
   .today-label {
-    font-size: 8px;
+    font-size: 10px;
     white-space: nowrap;
     margin-top: 2px;
   }
   .eyebrow {
-    font-size: 7px !important;
+    font-size: 8.75px !important;
     letter-spacing: 1.2px;
     margin-bottom: 12px;
   }
@@ -1550,22 +1550,22 @@ dialog p {
     padding: 17px 20px;
   }
   .totals strong {
-    font-size: 29px;
+    font-size: 36.25px;
   }
   .totals .balance strong {
-    font-size: 38px;
+    font-size: 47.5px;
   }
   .totals small {
-    font-size: 9px;
+    font-size: 11.25px;
   }
   .totals article > span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .workspace-heading h2 {
     font-size: 19px;
   }
   .currency {
-    font-size: 8px;
+    font-size: 10px;
   }
   .workspace {
     gap: 32px;
@@ -1574,7 +1574,7 @@ dialog p {
     padding: 20px 18px 0;
   }
   .section-head p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .entry form {
     padding: 16px 18px 19px;
@@ -1584,18 +1584,18 @@ dialog p {
     gap: 9px 13px;
   }
   .entry label {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .entry input:not([type="radio"]),
   .entry select {
-    font-size: 11px;
+    font-size: 13.75px;
     min-height: 39px;
   }
   .entry #amount {
-    font-size: 23px;
+    font-size: 28.75px;
   }
   .type-choice label {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .filters {
     gap: 8px 11px;
@@ -1608,12 +1608,12 @@ dialog p {
     flex-basis: calc(50% - 12px);
   }
   .filters label {
-    font-size: 9px;
+    font-size: 11.25px;
   }
   .filters select,
   .filters input {
     min-height: 37px;
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .history-tools {
     padding: 0 18px 17px;
@@ -1631,7 +1631,7 @@ dialog p {
     flex: 1;
   }
   .period-overview b {
-    font-size: 13px;
+    font-size: 16.25px;
   }
   .history table {
     min-width: 545px;
@@ -1648,18 +1648,18 @@ dialog p {
     max-width: 150px;
   }
   .pagination {
-    font-size: 8px;
+    font-size: 10px;
     gap: 6px;
   }
   .pagination button {
-    font-size: 9px;
+    font-size: 11.25px;
   }
   .pagination select {
     width: 50px;
   }
   .history-foot {
     padding: 12px 18px;
-    font-size: 8px;
+    font-size: 10px;
   }
   .inventory-section {
     margin-top: 58px;
@@ -1676,19 +1676,19 @@ dialog p {
     gap: 10px;
   }
   .inventory-section .count {
-    font-size: 8px;
+    font-size: 10px;
   }
   .inventory-section table {
     min-width: 500px;
   }
   .inventory-section .entry label {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .inventory-section .filters > div {
     flex-basis: 100%;
   }
   footer {
-    font-size: 8px;
+    font-size: 10px;
     margin-top: 25px;
     line-height: 1.8;
   }
@@ -1711,7 +1711,7 @@ dialog p {
   }
   .auth-story .eyebrow {
     margin: 0 0 10px;
-    font-size: 7px !important;
+    font-size: 8.75px !important;
   }
   .auth-story h2 {
     font-size: 36px;
@@ -1723,7 +1723,7 @@ dialog p {
     display: none;
   }
   .auth-description {
-    font-size: 10px;
+    font-size: 12.5px;
     margin: 0;
   }
   .auth-description br {
@@ -1755,7 +1755,7 @@ dialog p {
     margin-top: 10px;
   }
   .login-panel .eyebrow {
-    font-size: 7px !important;
+    font-size: 8.75px !important;
   }
   .login-panel .section-head {
     padding: 0;
@@ -1773,7 +1773,7 @@ dialog p {
     margin-top: 22px;
   }
   .setup-note {
-    font-size: 9px;
+    font-size: 11.25px;
   }
   .sidebar + header + main {
     min-width: 0;
@@ -1793,66 +1793,66 @@ dialog p {
 /* Keep the working controls comfortably readable at every screen size. */
 input:not([type="radio"]),
 select {
-  font-size: 12px;
+  font-size: 15px;
 }
 label {
-  font-size: 11px;
+  font-size: 13.75px;
 }
 .filters label {
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .filters select,
 .filters input {
-  font-size: 11px;
+  font-size: 13.75px;
 }
 .history-tools label {
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .history-tools select,
 .history-tools button {
-  font-size: 10px;
+  font-size: 12.5px;
 }
 td {
-  font-size: 11px;
+  font-size: 13.75px;
 }
 th {
-  font-size: 9px;
+  font-size: 11.25px;
 }
 .actions button {
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .section-head p {
-  font-size: 11px;
+  font-size: 13.75px;
 }
 .date {
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .badge {
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .period-overview > div > strong {
-  font-size: 11px;
+  font-size: 13.75px;
 }
 .period-overview small {
-  font-size: 9px;
+  font-size: 11.25px;
 }
 @media (max-width: 700px) {
   .history-tools label,
   .history-tools button {
-    font-size: 9px;
+    font-size: 11.25px;
   }
   .filters label {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .entry label {
-    font-size: 11px;
+    font-size: 13.75px;
   }
   .entry input:not([type="radio"]),
   .entry select {
-    font-size: 12px;
+    font-size: 15px;
   }
   .inventory-section .entry label {
-    font-size: 11px;
+    font-size: 13.75px;
   }
 }
 .auth-switch {
@@ -1867,7 +1867,7 @@ th {
   flex: 1;
   background: transparent;
   color: #8c8e90;
-  font-size: 11px;
+  font-size: 13.75px;
 }
 .auth-switch button[aria-pressed="true"] {
   background: #fff;
@@ -1879,7 +1879,7 @@ th {
 }
 .sale-stock {
   grid-column: 1/-1;
-  font-size: 10px;
+  font-size: 12.5px;
   color: #858789;
   margin: 10px 0 0;
 }
@@ -1887,7 +1887,7 @@ th {
   display: block;
   white-space: normal;
   max-width: 210px;
-  font-size: 9px;
+  font-size: 11.25px;
   color: #65686a;
   margin-top: 5px;
   line-height: 1.6;
@@ -1903,7 +1903,7 @@ th {
 /* Reports: readable, responsive charts using the workspace's existing palette. */
 .report-scroll-hint {
   display: none;
-  font-size: 12px;
+  font-size: 15px;
   color: #7c7e80;
 }
 @media (max-width: 700px) {
@@ -1917,7 +1917,7 @@ th {
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 90px;
   color: var(--ink);
-  font-size: 12px;
+  font-size: 15px;
 }
 .reports-heading {
   display: flex;
@@ -1928,7 +1928,7 @@ th {
 }
 .reports .report-kicker {
   color: #9b9d9f;
-  font-size: 9px;
+  font-size: 11.25px;
   letter-spacing: 1.8px;
   font-weight: 700;
   margin: 0 0 10px;
@@ -1944,7 +1944,7 @@ h2.section-title {
 .reports-heading p:last-child {
   margin-bottom: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.7;
 }
 .report-controls {
@@ -1953,11 +1953,11 @@ h2.section-title {
   flex-shrink: 0;
 }
 .report-controls label {
-  font-size: 11px;
+  font-size: 13.75px;
   margin-top: 0;
 }
 .report-controls select {
-  font-size: 12px;
+  font-size: 15px;
   min-width: 100px;
   min-height: 40px;
 }
@@ -1978,7 +1978,7 @@ h2.section-title {
   min-width: 0;
 }
 .report-metric > span {
-  font-size: 11px;
+  font-size: 13.75px;
   font-weight: 600;
   line-height: 30px;
   display: flex;
@@ -1987,14 +1987,14 @@ h2.section-title {
 }
 .report-metric strong {
   font-family: inherit;
-  font-size: 35px;
+  font-size: 43.75px;
   font-weight: 500;
   letter-spacing: -1.2px;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 .report-metric small {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #7c7e80;
   line-height: 1.6;
 }
@@ -2054,7 +2054,7 @@ h2.section-title {
 .report-card h3 span {
   font-weight: 400;
   color: #858789;
-  font-size: 11px;
+  font-size: 13.75px;
 }
 .report-card-heading {
   display: flex;
@@ -2068,7 +2068,7 @@ h2.section-title {
   gap: 14px;
   flex-wrap: wrap;
   margin-bottom: 12px;
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .report-legend span {
   display: flex;
@@ -2076,7 +2076,7 @@ h2.section-title {
   align-items: center;
 }
 .reports .report-caption {
-  font-size: 11px;
+  font-size: 13.75px;
   line-height: 1.7;
   color: #7c7e80;
   margin: 0 0 14px;
@@ -2100,7 +2100,7 @@ h2.section-title {
 .report-axis {
   fill: #7c7e80;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 15px;
 }
 .report-month-selected {
   fill: #f0f0ee;
@@ -2126,7 +2126,7 @@ h2.section-title {
 .report-donut-total {
   fill: #4a4c4e;
   font-family: inherit;
-  font-size: 24px;
+  font-size: 30px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.6px;
@@ -2143,14 +2143,14 @@ h2.section-title {
   gap: 8px;
   padding: 9px 0;
   border-bottom: 1px solid #eeeeec;
-  font-size: 10px;
+  font-size: 12.5px;
   flex-wrap: wrap;
 }
 .report-category-list li > span {
   flex: 1;
 }
 .report-category-list strong {
-  font-size: 11px;
+  font-size: 13.75px;
   font-weight: 600;
 }
 .report-stock {
@@ -2160,7 +2160,7 @@ h2.section-title {
   display: block;
   margin: 20px 0 12px;
   font-family: inherit;
-  font-size: 35px;
+  font-size: 43.75px;
   font-weight: 500;
   letter-spacing: -1.2px;
   font-variant-numeric: tabular-nums;
@@ -2176,17 +2176,17 @@ h2.section-title {
   gap: 12px;
   padding: 10px 0;
   border-bottom: 1px solid #dededb;
-  font-size: 11px;
+  font-size: 13.75px;
 }
 .report-stock a {
   display: inline-flex;
-  font-size: 11px;
+  font-size: 13.75px;
   color: #386e67;
   padding: 8px 0;
   text-underline-offset: 4px;
 }
 .reports .report-footnote {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.7;
   color: #7c7e80;
   margin: 16px 0 0;
@@ -2197,12 +2197,12 @@ h2.section-title {
   border-radius: 10px;
   padding: 14px 18px;
   margin-bottom: 20px;
-  font-size: 11px;
+  font-size: 13.75px;
   line-height: 1.6;
 }
 #report-retry {
   margin-bottom: 20px;
-  font-size: 11px;
+  font-size: 13.75px;
 }
 .report-data {
   margin-top: 20px;
@@ -2214,18 +2214,18 @@ h2.section-title {
 .report-data summary {
   padding: 18px 22px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 13.75px;
 }
 .report-data caption {
   text-align: left;
   padding: 15px;
-  font-size: 11px;
+  font-size: 13.75px;
 }
 .report-data th {
-  font-size: 9px;
+  font-size: 11.25px;
 }
 .report-data td {
-  font-size: 11px;
+  font-size: 13.75px;
 }
 @media (min-width: 1600px) {
   h2.section-title {
@@ -2233,7 +2233,7 @@ h2.section-title {
   }
   .report-metric strong,
   .report-stock > strong {
-    font-size: 40px;
+    font-size: 50px;
   }
 }
 @media (max-width: 1200px) {
@@ -2242,7 +2242,7 @@ h2.section-title {
   }
   .report-metric strong,
   .report-stock > strong {
-    font-size: 30px;
+    font-size: 37.5px;
   }
   .report-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2266,7 +2266,7 @@ h2.section-title {
     font-size: 30px;
   }
   .reports-heading p:last-child {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .report-controls {
     width: 100%;
@@ -2282,10 +2282,10 @@ h2.section-title {
     gap: 12px;
   }
   .report-metric strong {
-    font-size: 29px;
+    font-size: 36.25px;
   }
   .report-metric small {
-    font-size: 9px;
+    font-size: 11.25px;
   }
   .report-card {
     padding: 18px;
