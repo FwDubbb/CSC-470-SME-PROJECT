@@ -5,7 +5,10 @@ import { once } from "node:events";
 import { createApp } from "../server/index.js";
 import { setupPasswordVisibility } from "../public/password-visibility.js";
 
-const markup = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+const markup = readFileSync(
+  new URL("../public/sections/auth.html", import.meta.url),
+  "utf8",
+);
 
 test("sign-in and account creation provide password visibility buttons", () => {
   for (const id of ["password", "signup-confirm-password"]) {

@@ -65,9 +65,10 @@ test('sidebar highlights sections on manual scroll and on click', () => {
   assert.equal(links.filter(link => link.classList.contains('active')).length, 1);
 });
 
-test('served page loads the scroll-aware navigation script', () => {
-  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-  assert.match(html, /src="\/section-nav\.js"/);
+test('application initializes scroll-aware navigation after loading page sections', () => {
+  const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  assert.match(app, /import \{ setupScrollAwareNavigation \} from "\.\/section-nav\.js"/);
+  assert.match(app, /await Promise\.all\([\s\S]*?\);\s*const updateSectionNavigation = setupScrollAwareNavigation/);
 });
 
 test('server serves the new navigation module to browsers', async () => {

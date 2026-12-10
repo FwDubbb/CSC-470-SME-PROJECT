@@ -150,9 +150,45 @@ test("CRUD, filtering, exact-cent totals, HTML serving, and restart persistence"
   let app;
   try {
     app = await start(filename);
-    assert.equal((await fetch(app.url)).status, 200);
+    const page = await fetch(app.url);
+    assert.equal(page.status, 200);
+    const markup = await page.text();
+    assert.match(markup, /id="navigation-root"/);
+    assert.ok(
+      markup.indexOf('id="overview-root"') <
+        markup.indexOf('id="reports-root"'),
+    );
     for (const file of ["/app.js", "/styles.css"])
       assert.equal((await fetch(app.url + file)).status, 200);
+    const sections = [
+      "navigation",
+      "topbar",
+      "auth",
+      "reports",
+      "overview",
+      "transaction-form",
+      "transaction-history",
+      "inventory",
+      "dialogs",
+    ];
+    for (const section of sections)
+      assert.equal(
+        (await fetch(`${app.url}/sections/${section}.html`)).status,
+        200,
+      );
+    const navigation = await fetch(app.url + "/sections/navigation.html");
+    const navigationMarkup = await navigation.text();
+    assert.ok(
+      navigationMarkup.indexOf('href="#finance-section"') <
+        navigationMarkup.indexOf('href="#reports-section"'),
+    );
+    const overview = await fetch(app.url + "/sections/overview.html");
+    const overviewMarkup = await overview.text();
+    assert.equal((overviewMarkup.match(/<article(?:\s|>)/g) || []).length, 3);
+    assert.match(overviewMarkup, /<h2[^>]*>Overview<\/h2>/);
+    assert.match(overviewMarkup, /<tbody id="recent-transactions"><\/tbody>/);
+    for (const id of ["balance", "income", "expenses"])
+      assert.match(overviewMarkup, new RegExp(`id="${id}"`));
     assert.equal((await app.request("/api/categories")).body.length, 8);
     assert.deepEqual((await app.request("/api/summary")).body.allTime, {
       income: 0,

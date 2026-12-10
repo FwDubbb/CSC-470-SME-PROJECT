@@ -19,6 +19,7 @@ import { filters, summary, listTransactions, csv } from "./queries.js";
 import { reports } from "./reports.js";
 
 const publicDirectory = new URL("../public/", import.meta.url);
+// Explicit routes keep static serving limited to known app assets and sections.
 const files = {
   "/": ["index.html", "text/html"],
   "/app.js": ["app.js", "text/javascript"],
@@ -28,6 +29,21 @@ const files = {
   "/reports.js": ["reports.js", "text/javascript"],
   "/section-nav.js": ["section-nav.js", "text/javascript"],
   "/styles.css": ["styles.css", "text/css"],
+  "/sections/navigation.html": ["sections/navigation.html", "text/html"],
+  "/sections/topbar.html": ["sections/topbar.html", "text/html"],
+  "/sections/auth.html": ["sections/auth.html", "text/html"],
+  "/sections/reports.html": ["sections/reports.html", "text/html"],
+  "/sections/overview.html": ["sections/overview.html", "text/html"],
+  "/sections/transaction-form.html": [
+    "sections/transaction-form.html",
+    "text/html",
+  ],
+  "/sections/transaction-history.html": [
+    "sections/transaction-history.html",
+    "text/html",
+  ],
+  "/sections/inventory.html": ["sections/inventory.html", "text/html"],
+  "/sections/dialogs.html": ["sections/dialogs.html", "text/html"],
 };
 function respond(res, status, body) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });

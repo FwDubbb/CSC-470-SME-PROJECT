@@ -2,6 +2,34 @@ import { createInventory } from "./inventory.js";
 import { createReports } from "./reports.js";
 import { setupPasswordVisibility } from "./password-visibility.js";
 import { createFlashMessage } from "./flash-message.js";
+import { setupScrollAwareNavigation } from "./section-nav.js";
+
+const sections = [
+  ["navigation-root", "navigation"],
+  ["topbar-root", "topbar"],
+  ["auth-layout", "auth"],
+  ["overview-root", "overview"],
+  ["reports-root", "reports"],
+  ["transaction-form-root", "transaction-form"],
+  ["transaction-history-root", "transaction-history"],
+  ["inventory-root", "inventory"],
+  ["dialogs-root", "dialogs"],
+];
+
+// Load section markup before wiring features that query its elements.
+await Promise.all(
+  sections.map(async ([rootId, name]) => {
+    const root = document.getElementById(rootId);
+    if (!root) throw new Error(`Missing page section root: ${rootId}`);
+
+    const response = await fetch(`/sections/${name}.html`);
+    if (!response.ok) throw new Error(`Unable to load the ${name} section.`);
+    root.innerHTML = await response.text();
+  }),
+);
+
+const updateSectionNavigation = setupScrollAwareNavigation(document, window);
+
 const $ = (id) => document.getElementById(id);
 const resetPasswordVisibility = setupPasswordVisibility(document);
 const form = $("transaction-form");
@@ -13,6 +41,7 @@ let saleItems = [],
   editingSale = null;
 let categories = [],
   records = [],
+  recentRecords = [],
   editingId = null,
   requestVersion = 0,
   mutating = false;
@@ -163,9 +192,9 @@ function cell(text, className = "") {
   el.className = className;
   return el;
 }
-function render() {
-  $("transactions").replaceChildren();
-  for (const record of records) {
+function renderTransactionRows(target, transactionRecords, includeActions = true) {
+  target.replaceChildren();
+  for (const record of transactionRecords) {
     const row = document.createElement("tr");
     const detail = cell("");
     const description = document.createElement("span");
@@ -199,27 +228,6 @@ function render() {
         ? "Income"
         : "Expense";
     type.append(badge);
-    const actionCell = cell("");
-    const actions = document.createElement("div");
-    actions.className = "actions";
-    for (const [label, handler] of [
-      ["Edit", () => edit(record)],
-      ["Duplicate", () => duplicate(record)],
-      ["Delete", () => remove(record)],
-    ]) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = label;
-      button.className = label === "Delete" ? "delete" : "";
-      button.disabled = mutating;
-      button.setAttribute(
-        "aria-label",
-        `${label} ${record.description || record.category}, ${money(record.amount_cents)}, ${record.date}`,
-      );
-      button.addEventListener("click", handler);
-      actions.append(button);
-    }
-    actionCell.append(actions);
     row.append(
       detail,
       cell(record.category),
@@ -228,10 +236,38 @@ function render() {
         (record.type === "income" ? "+" : "−") + money(record.amount_cents),
         `money ${record.type === "income" ? "income-money" : ""}`,
       ),
-      actionCell,
     );
-    $("transactions").append(row);
+    if (includeActions) {
+      const actionCell = cell("");
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      for (const [label, handler] of [
+        ["Edit", () => edit(record)],
+        ["Duplicate", () => duplicate(record)],
+        ["Delete", () => remove(record)],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.className = label === "Delete" ? "delete" : "";
+        button.disabled = mutating;
+        button.setAttribute(
+          "aria-label",
+          `${label} ${record.description || record.category}, ${money(record.amount_cents)}, ${record.date}`,
+        );
+        button.addEventListener("click", handler);
+        actions.append(button);
+      }
+      actionCell.append(actions);
+      row.append(actionCell);
+    }
+    target.append(row);
   }
+}
+function render() {
+  renderTransactionRows($("transactions"), records);
+  renderTransactionRows($("recent-transactions"), recentRecords, false);
+  $("recent-empty").hidden = recentRecords.length > 0;
   $("count").textContent = `${total} record${total === 1 ? "" : "s"}`;
   $("empty").hidden = records.length > 0;
 }
@@ -252,12 +288,15 @@ async function refresh() {
   const query = currentFilters();
   query.set("page", page);
   query.set("pageSize", $("page-size").value);
-  const [result, totals] = await Promise.all([
+  const recentQuery = new URLSearchParams({ page: "1", pageSize: "5" });
+  const [result, totals, recent] = await Promise.all([
     api("/api/transactions?" + query),
     api("/api/summary?" + query),
+    api("/api/transactions?" + recentQuery),
   ]);
   if (version !== requestVersion || !authenticated) return;
   records = result.items;
+  recentRecords = recent.items;
   total = result.total;
   page = result.page;
   render();
@@ -491,6 +530,7 @@ function showLogin(text = "") {
   requestVersion++;
   clearTimeout(searchTimer);
   records = [];
+  recentRecords = [];
   total = 0;
   editingId = null;
   editingSale = null;
@@ -526,6 +566,7 @@ async function signedIn(status) {
   $("account-controls").hidden = false;
   $("owner-name").textContent = status.username;
   await initialize();
+  updateSectionNavigation();
 }
 for (const [id, signup] of [
   ["auth-signin", false],
@@ -703,9 +744,3 @@ try {
 } finally {
   $("login-button").disabled = false;
 }
-
-$("today-label").textContent = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-}).format(new Date());

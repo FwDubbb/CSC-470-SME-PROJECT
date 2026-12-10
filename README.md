@@ -32,3 +32,7 @@ npm run dev
 Open <http://localhost:3000> and create an account. Press `Ctrl+C` to stop the server. Run `npm start` instead of `npm run dev` to start without automatic restarts.
 
 The app stores its SQLite database and backups in the local `data/` directory.
+
+## Final Notes
+
+GitHub Copilot was used as a development tool to investigate and resolve merge conflicts and troubleshoot other Git-related issues during this project.

@@ -102,6 +102,7 @@ export function createInventory({
     render();
   }
   async function refresh() {
+    // Ignore stale responses after a newer load or account reset.
     const version = ++generation;
     const result = await api("/api/inventory");
     if (version !== generation) return;
