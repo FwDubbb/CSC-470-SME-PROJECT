@@ -1,14 +1,14 @@
 ﻿:root {
-  font-family: "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif;
-  color: #222638;
-  background: #f3f4f8;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #303133;
+  background: #f4f4f2;
   font-synthesis: none;
-  --ink: #202438;
-  --muted: #72778b;
-  --line: #e5e7ef;
-  --blue: #4c56ed;
-  --navy: #171b2e;
-  --yellow: #efef9f;
+  --ink: #303133;
+  --muted: #6f7174;
+  --line: #dededb;
+  --accent: #5c6267;
+  --deep-neutral: #292a2c;
+  --surface-muted: #e4e4e1;
 }
 * {
   box-sizing: border-box;
@@ -37,7 +37,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus,
 select:focus {
-  outline: 3px solid #96a1ff;
+  outline: 3px solid #898b8d;
   outline-offset: 3px;
 }
 [hidden] {
@@ -59,7 +59,7 @@ select:focus {
   position: fixed;
   inset: 0 auto 0 0;
   width: 236px;
-  background: var(--navy);
+  background: var(--deep-neutral);
   color: #fff;
   padding: 36px 25px 24px;
   z-index: 5;
@@ -83,8 +83,8 @@ select:focus {
   width: 39px;
   height: 42px;
   border-radius: 12px 12px 3px 12px;
-  background: var(--yellow);
-  color: var(--navy);
+  background: var(--surface-muted);
+  color: var(--deep-neutral);
   font-size: 31px;
   letter-spacing: -3px;
   padding-right: 4px;
@@ -94,13 +94,13 @@ select:focus {
   letter-spacing: 1.1px;
   font-size: 7px;
   font-weight: 500;
-  color: #9195ae;
+  color: #a6a8a9;
   margin-top: 5px;
 }
 .nav-label {
   font-size: 9px;
   letter-spacing: 1.6px;
-  color: #777e9a;
+  color: #9b9d9f;
   margin: 55px 12px 15px;
 }
 .section-nav {
@@ -115,7 +115,7 @@ select:focus {
   gap: 12px;
   text-decoration: none;
   font-size: 12px;
-  color: #a9afc9;
+  color: #c7c8c8;
   padding: 13px 12px;
   border-radius: 9px;
   min-height: 44px;
@@ -127,17 +127,17 @@ select:focus {
   flex-shrink: 0;
 }
 .section-nav a.active {
-  background: #30364e;
+  background: #4a4c4e;
   color: #fff;
 }
 .section-nav a:hover {
-  background: #272d44;
+  background: #484a4c;
   color: #fff;
 }
 .nav-number {
   font-size: 9px;
   margin-left: auto;
-  color: #7b829f;
+  color: #9c9e9f;
 }
 .sidebar-add {
   display: flex;
@@ -145,8 +145,8 @@ select:focus {
   justify-content: center;
   gap: 8px;
   text-decoration: none;
-  background: var(--yellow);
-  color: #282e28;
+  background: var(--surface-muted);
+  color: #292a2c;
   padding: 13px 8px;
   border-radius: 7px;
   font-size: 11px;
@@ -154,25 +154,25 @@ select:focus {
   margin-top: 28px;
 }
 .sidebar-note {
-  border-top: 1px solid #31364d;
+  border-top: 1px solid #505255;
   margin-top: auto;
   padding: 27px 10px 20px;
 }
 .note-symbol {
-  color: var(--yellow);
+  color: var(--surface-muted);
   font-size: 50px;
   line-height: 1;
 }
 .sidebar-note p {
   color: #fff;
-  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-family: inherit;
   font-size: 22px;
   line-height: 1.3;
   letter-spacing: -0.5px;
   margin: 4px 0 12px;
 }
 .sidebar-note small {
-  color: #8a91ac;
+  color: #b5b6b7;
   font-size: 11px;
   line-height: 1.8;
 }
@@ -180,7 +180,7 @@ select:focus {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #737c97;
+  color: #858789;
   letter-spacing: 1.1px;
   font-size: 7px;
   margin-top: 20px;
@@ -188,7 +188,7 @@ select:focus {
 .status-dot {
   width: 5px;
   height: 5px;
-  background: var(--yellow);
+  background: var(--surface-muted);
   border-radius: 50%;
 }
 .topbar {
@@ -209,16 +209,16 @@ select:focus {
 }
 .breadcrumb {
   font-size: 11px;
-  color: #8b8fa0;
+  color: #898b8d;
   display: flex;
   gap: 14px;
 }
 .breadcrumb strong {
-  color: #44495b;
+  color: #5a5c5e;
   font-weight: 600;
 }
 .breadcrumb > span {
-  color: #d2d5de;
+  color: #e2e2e0;
 }
 .mobile-brand {
   display: none;
@@ -234,14 +234,14 @@ select:focus {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #eeedfc;
-  color: #5b56b4;
+  background: #f1f1ef;
+  color: #65686a;
   font-size: 10px;
   font-weight: 700;
 }
 .single {
   font-size: 11px;
-  color: #54596d;
+  color: #686a6c;
   max-width: 120px;
   text-overflow: ellipsis;
   overflow: hidden;
@@ -254,7 +254,7 @@ select:focus {
   border: 1px solid var(--line);
 }
 #logout {
-  color: #535acc;
+  color: #65686a;
 }
 main {
   margin: 0;
@@ -277,11 +277,11 @@ main {
   font-size: 9px !important;
   font-weight: 700;
   letter-spacing: 1.8px;
-  color: #777e92 !important;
+  color: #9b9d9f !important;
   margin: 0 0 14px;
 }
 .intro h1 {
-  font-family: Bahnschrift, "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  font-family: inherit;
   font-size: 40px;
   line-height: 1.1;
   letter-spacing: -1.6px;
@@ -289,7 +289,7 @@ main {
   margin: 0 0 13px;
 }
 .intro h1 span {
-  color: var(--blue);
+  color: var(--accent);
 }
 p {
   font-size: 12px;
@@ -308,7 +308,7 @@ p {
 }
 .today-label {
   font-size: 10px;
-  color: #73798d;
+  color: #858789;
 }
 .action-link {
   display: flex;
@@ -347,7 +347,7 @@ p {
   min-width: 0;
   position: relative;
   gap: 13px;
-  box-shadow: 0 3px 6px #22263802;
+  box-shadow: 0 3px 6px #30313302;
 }
 .totals article:after {
   position: absolute;
@@ -355,8 +355,8 @@ p {
   top: 20px;
   width: 30px;
   height: 30px;
-  background: #f1f2ff;
-  color: var(--blue);
+  background: #f2f2f0;
+  color: var(--accent);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -365,13 +365,13 @@ p {
 }
 .totals article:last-child:after {
   content: "\2198";
-  background: #fff1e9;
-  color: #c4774b;
+  background: #f2f2f0;
+  color: #77797b;
 }
 .totals .balance {
-  background: var(--blue);
+  background: var(--accent);
   color: #fff;
-  border-color: var(--blue);
+  border-color: var(--accent);
   overflow: hidden;
 }
 .balance:before {
@@ -395,7 +395,7 @@ p {
   line-height: 30px;
 }
 .totals strong {
-  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-family: inherit;
   font-size: 35px;
   letter-spacing: -1.2px;
   font-weight: 500;
@@ -405,10 +405,10 @@ p {
 }
 .totals small {
   font-size: 10px;
-  color: #8c91a2;
+  color: #909294;
 }
 .balance small {
-  color: #d1d5ff;
+  color: #e5e5e3;
 }
 .dot {
   display: none;
@@ -438,12 +438,12 @@ h3 {
 }
 .currency {
   font-size: 10px;
-  color: #777d91;
+  color: #858789;
   white-space: nowrap;
 }
 .currency span {
   margin: 0 7px;
-  color: #c6cad6;
+  color: #d3d4d2;
 }
 .workspace {
   display: grid;
@@ -479,7 +479,7 @@ h3 {
   content: "";
   display: block;
   height: 4px;
-  background: var(--yellow);
+  background: var(--surface-muted);
 }
 .section-head {
   padding: 23px 21px 0;
@@ -502,10 +502,10 @@ h3 {
 }
 .count {
   font-size: 9px;
-  color: #636a80;
+  color: #6e7072;
   white-space: nowrap;
   border: 1px solid var(--line);
-  background: #f8f9fc;
+  background: #f8f8f6;
   border-radius: 6px;
   padding: 5px 8px;
   font-variant-numeric: tabular-nums;
@@ -523,43 +523,43 @@ label {
   font-size: 10px;
   display: block;
   font-weight: 600;
-  color: #575d73;
+  color: #686a6c;
   margin: 17px 0 7px;
 }
 input:not([type="radio"]),
 select {
   width: 100%;
-  border: 1px solid #dfe2ec;
+  border: 1px solid #e4e4e2;
   border-radius: 6px;
   min-height: 39px;
   padding: 10px;
-  background: #fcfcff;
+  background: #fff;
   font-size: 11px;
   color: var(--ink);
   max-width: 100%;
 }
 input::placeholder {
-  color: #9b9fb1;
+  color: #a3a5a6;
 }
 input[type="number"] {
   font-variant-numeric: tabular-nums;
 }
 #amount {
-  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-family: inherit;
   font-size: 25px;
   padding: 12px;
   min-height: 54px;
   background: #fff;
 }
 input[type="radio"] {
-  accent-color: var(--blue);
+  accent-color: var(--accent);
   margin: 0;
 }
 .type-choice {
   display: flex;
   gap: 4px;
   padding: 4px;
-  background: #f0f1f8;
+  background: #f0f0ee;
   border-radius: 7px;
 }
 .type-choice label {
@@ -576,13 +576,13 @@ input[type="radio"] {
 }
 .type-choice label:has(input:checked) {
   background: #fff;
-  box-shadow: 0 1px 4px #20243812;
-  color: var(--blue);
+  box-shadow: 0 1px 4px #30313312;
+  color: var(--accent);
 }
 .optional {
   float: right;
   font-weight: 400;
-  color: #a1a5b4;
+  color: #a6a8a9;
 }
 button {
   border: 1px solid transparent;
@@ -598,22 +598,22 @@ button:disabled {
   cursor: default;
 }
 .primary {
-  background: var(--blue);
+  background: var(--accent);
   color: white;
   width: 100%;
   margin-top: 22px;
-  box-shadow: 0 3px 6px #4c56ed14;
+  box-shadow: 0 3px 6px #5c626714;
 }
 .primary:hover:not(:disabled) {
-  background: #3c44d5;
+  background: #55585a;
 }
 .secondary {
-  background: #f4f5fa;
-  border-color: #e6e8f0;
-  color: #626a80;
+  background: #f3f3f1;
+  border-color: #e5e5e3;
+  color: #6e7072;
 }
 .secondary:hover:not(:disabled) {
-  background: #e9ebf5;
+  background: #ececea;
 }
 .entry .secondary {
   width: 100%;
@@ -646,7 +646,7 @@ button:disabled {
   padding: 13px 0 0;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #f9f9fd;
+  background: #f8f8f6;
 }
 .history-filter-panel > summary {
   display: flex;
@@ -654,7 +654,7 @@ button:disabled {
   cursor: pointer;
   padding: 0 14px 8px;
   list-style: none;
-  color: var(--blue);
+  color: var(--accent);
   font-size: 15px;
   font-weight: 500;
 }
@@ -666,7 +666,7 @@ button:disabled {
   display: none;
 }
 .history-filter-panel > summary:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -701,14 +701,14 @@ button:disabled {
   padding: 7px 9px;
 }
 .history-tools #export {
-  background: #edeeff;
-  color: #4d54c4;
-  border-color: #dfe1ff;
+  background: #f1f1ef;
+  color: #48674d;
+  border-color: #d4dfd1;
 }
 .period-overview {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: #f9f9fd;
+  background: #f8f8f6;
   padding: 14px 21px;
   display: flex;
   gap: 16px;
@@ -727,15 +727,15 @@ button:disabled {
 .period-overview small {
   display: block;
   font-size: 8px;
-  color: #969bad;
+  color: #a0a2a3;
   margin-top: 4px;
 }
 .period-overview > span {
-  color: #8990a3;
+  color: #96989a;
 }
 .period-overview b {
   display: block;
-  color: #4e556d;
+  color: #66686a;
   font-size: 12px;
   margin-top: 5px;
   font-variant-numeric: tabular-nums;
@@ -754,7 +754,7 @@ th {
   font-size: 8px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: #969bad;
+  color: #a0a2a3;
   font-weight: 600;
   background: #fff;
   padding: 14px 12px;
@@ -762,20 +762,20 @@ th {
 }
 td {
   padding: 17px 12px;
-  border-bottom: 1px solid #eef0f5;
+  border-bottom: 1px solid #f1f1ef;
   font-size: 10px;
-  color: #60667c;
+  color: #707274;
 }
 td:first-child,
 th:first-child {
   padding-left: 21px;
 }
 tbody tr:hover {
-  background: #fafaff;
+  background: #fafaf8;
 }
 .description {
   font-weight: 600;
-  color: #464c63;
+  color: #5a5c5e;
   display: block;
   max-width: 170px;
   overflow: hidden;
@@ -785,7 +785,7 @@ tbody tr:hover {
   display: block;
   font-size: 9px;
   margin-top: 5px;
-  color: #9b9fb1;
+  color: #a3a5a6;
 }
 .badge {
   display: inline-flex;
@@ -809,8 +809,8 @@ tbody tr:hover {
   background: #fff1d7;
 }
 .badge.expense {
-  color: #b27848;
-  background: #fcf2e7;
+  color: #67696b;
+  background: #f1f1ef;
 }
 .amount-col,
 .money {
@@ -819,7 +819,7 @@ tbody tr:hover {
 .money {
   font-variant-numeric: tabular-nums;
   font-weight: 650;
-  color: #6f5972;
+  color: #6b6d6f;
 }
 .income-money {
   color: #38877a;
@@ -832,14 +832,14 @@ tbody tr:hover {
   padding: 5px;
   min-height: 29px;
   font-size: 9px;
-  color: #676c88;
+  color: #7a7c7e;
   background: transparent;
 }
 .actions button:hover:not(:disabled) {
-  background: #edeffc;
+  background: #f1f1ef;
 }
 .actions .delete {
-  color: #b87e7e;
+  color: #a65449;
 }
 .empty {
   text-align: center;
@@ -851,19 +851,19 @@ tbody tr:hover {
   width: 45px;
   height: 45px;
   border-radius: 12px;
-  background: #edefff;
-  color: var(--blue);
+  background: #f2f2f0;
+  color: var(--accent);
   font-size: 25px;
   margin: 0 auto 15px;
 }
 .empty h3 {
-  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-family: inherit;
   font-size: 18px;
   font-weight: 500;
 }
 .empty p {
   font-size: 11px;
-  color: #969bad;
+  color: #a0a2a3;
 }
 .pagination {
   display: flex;
@@ -873,7 +873,7 @@ tbody tr:hover {
   flex-wrap: wrap;
   padding: 16px;
   font-size: 9px;
-  color: #9298aa;
+  color: #a0a2a3;
 }
 .pagination button {
   font-size: 9px;
@@ -895,21 +895,21 @@ tbody tr:hover {
   line-height: 1.8;
   padding: 13px 21px;
   margin: 0;
-  border-top: 1px solid #eef0f6;
-  color: #9ca2b3;
-  background: #fcfcff;
+  border-top: 1px solid #f1f1ef;
+  color: #a6a8a9;
+  background: #fff;
 }
 .inventory-section {
   padding-top: 48px;
   margin-top: 48px;
-  border-top: 1px solid #dfe2ec;
+  border-top: 1px solid #e4e4e2;
   scroll-margin-top: 85px;
 }
 .inventory-section .intro {
   margin-bottom: 20px;
 }
 .inventory-section h2 {
-  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-family: inherit;
   font-size: 30px;
   font-weight: 500;
   letter-spacing: -0.8px;
@@ -929,13 +929,17 @@ tbody tr:hover {
   min-width: 120px;
   max-width: 230px;
   font-weight: 600;
-  color: #464c63;
+  color: #5a5c5e;
 }
 .inventory-section .filters > div {
   flex-basis: 100%;
 }
+.inventory-section .badge.expense {
+  color: #a55949;
+  background: #fff1ee;
+}
 .inventory-section .entry:before {
-  background: #bfc6ff;
+  background: #d7d8d6;
 }
 #message:not(:empty),
 #inventory-message:not(:empty) {
@@ -959,7 +963,7 @@ tbody tr:hover {
 }
 #item-threshold-help {
   margin: -4px 0 12px;
-  color: #727a91;
+  color: #7c7e80;
   font-size: 10px;
   line-height: 1.5;
 }
@@ -967,14 +971,14 @@ footer {
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  border-top: 1px solid #e0e3ed;
+  border-top: 1px solid #e6e6e4;
   margin-top: 33px;
   padding-top: 21px;
   font-size: 9px;
-  color: #a3a8b9;
+  color: #a6a8a9;
 }
 footer b {
-  color: #656c84;
+  color: #787a7c;
   margin-right: 9px;
 }
 dialog {
@@ -983,7 +987,7 @@ dialog {
   max-width: 440px;
   width: calc(100% - 36px);
   padding: 10px;
-  box-shadow: 0 20px 90px #141a3940;
+  box-shadow: 0 20px 90px #292a2c40;
 }
 dialog::backdrop {
   background: #171b2e80;
@@ -1014,7 +1018,7 @@ dialog p {
 }
 #inventory-delete-name {
   font-weight: 650;
-  color: #39405a;
+  color: #4e5053;
   overflow-wrap: anywhere;
 }
 .sr-only {
@@ -1031,7 +1035,7 @@ dialog p {
   background: #fff;
 }
 .auth-story {
-  background: var(--blue);
+  background: var(--accent);
   color: #fff;
   position: relative;
   overflow: hidden;
@@ -1061,16 +1065,16 @@ dialog p {
   text-decoration: none;
 }
 .auth-brand span {
-  color: var(--yellow);
+  color: var(--surface-muted);
 }
 .auth-story .eyebrow {
-  color: #c6cbff !important;
+  color: #d7d8d6 !important;
   font-size: 8px !important;
   letter-spacing: 2px;
   margin-top: 45px;
 }
 .auth-story h2 {
-  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-family: inherit;
   color: white;
   font-size: clamp(40px, 4.5vw, 66px);
   line-height: 1.06;
@@ -1079,10 +1083,10 @@ dialog p {
   margin: 9px 0 20px;
 }
 .auth-story h2 > span {
-  color: var(--yellow);
+  color: var(--surface-muted);
 }
 .auth-description {
-  color: #d5d8ff;
+  color: #e5e5e3;
   font-size: 12px;
   line-height: 1.9;
 }
@@ -1100,18 +1104,18 @@ dialog p {
   border-radius: 7px;
   padding: 12px;
   font-size: 10px;
-  color: #ecedff;
+  color: #f3f3f1;
 }
 .auth-tiles svg {
   width: 17px;
   height: 17px;
-  color: var(--yellow);
+  color: var(--surface-muted);
 }
 .auth-foot {
   position: absolute;
   bottom: 27px;
   font-size: 9px;
-  color: #bec4ff;
+  color: #dddedc;
 }
 .login-panel {
   width: min(100% - 64px, 390px);
@@ -1126,10 +1130,10 @@ dialog p {
 }
 .login-panel .eyebrow {
   font-size: 8px !important;
-  color: #858ca6 !important;
+  color: #8d8f91 !important;
 }
 .login-panel h1 {
-  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-family: inherit;
   font-size: 33px;
   line-height: 1.15;
   letter-spacing: -1.2px;
@@ -1150,7 +1154,7 @@ dialog p {
 .login-panel input {
   min-height: 45px;
   font-size: 12px;
-  background: #fafbff;
+  background: #fbfbf9;
 }
 .login-panel .password-field {
   position: relative;
@@ -1165,7 +1169,7 @@ dialog p {
   transform: translateY(-50%);
   border: 0;
   background: transparent;
-  color: var(--blue);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 600;
   padding: 10px;
@@ -1196,7 +1200,7 @@ dialog p {
   position: absolute;
   right: 65px;
   top: 45px;
-  color: var(--yellow);
+  color: var(--surface-muted);
   font-size: 32px;
   font-weight: 300;
 }
@@ -1434,7 +1438,7 @@ dialog p {
   }
   .section-nav a {
     font-size: 10px;
-    color: #9297aa;
+    color: #a0a2a3;
     padding: 8px 12px;
     min-height: 32px;
     flex: 1;
@@ -1443,12 +1447,12 @@ dialog p {
     border-radius: 5px;
   }
   .section-nav a.active {
-    background: #edeeff;
-    color: var(--blue);
+    background: #f1f1ef;
+    color: var(--accent);
   }
   .section-nav a:hover {
-    background: #f0f1f8;
-    color: var(--blue);
+    background: #f0f0ee;
+    color: var(--accent);
   }
   .section-nav svg {
     width: 13px;
@@ -1475,7 +1479,7 @@ dialog p {
     letter-spacing: -0.9px;
   }
   .mobile-brand span {
-    color: var(--blue);
+    color: var(--accent);
   }
   .breadcrumb {
     display: none;
@@ -1855,20 +1859,20 @@ th {
   display: flex;
   gap: 4px;
   padding: 4px;
-  background: #f0f1f8;
+  background: #f0f0ee;
   border-radius: 7px;
   margin-top: 25px;
 }
 .auth-switch button {
   flex: 1;
   background: transparent;
-  color: #83899f;
+  color: #8c8e90;
   font-size: 11px;
 }
 .auth-switch button[aria-pressed="true"] {
   background: #fff;
-  color: #4c56ed;
-  box-shadow: 0 1px 5px #20243810;
+  color: #5c6267;
+  box-shadow: 0 1px 5px #30313310;
 }
 .sale-fields {
   display: contents;
@@ -1876,7 +1880,7 @@ th {
 .sale-stock {
   grid-column: 1/-1;
   font-size: 10px;
-  color: #767e98;
+  color: #858789;
   margin: 10px 0 0;
 }
 .sale-detail {
@@ -1884,7 +1888,7 @@ th {
   white-space: normal;
   max-width: 210px;
   font-size: 9px;
-  color: #6065ab;
+  color: #65686a;
   margin-top: 5px;
   line-height: 1.6;
 }
@@ -1892,15 +1896,15 @@ th {
   margin-bottom: 8px;
 }
 #amount[readonly] {
-  background: #f0f1ff;
-  color: #4c56ed;
+  background: #f1f1ef;
+  color: #5c6267;
 }
 
 /* Reports: readable, responsive charts using the workspace's existing palette. */
 .report-scroll-hint {
   display: none;
   font-size: 12px;
-  color: #727a92;
+  color: #7c7e80;
 }
 @media (max-width: 700px) {
   .report-scroll-hint {
@@ -1923,14 +1927,14 @@ th {
   margin-bottom: 26px;
 }
 .reports .report-kicker {
-  color: #777e92;
+  color: #9b9d9f;
   font-size: 9px;
   letter-spacing: 1.8px;
   font-weight: 700;
   margin: 0 0 10px;
 }
 h2.section-title {
-  font-family: Bahnschrift, "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  font-family: inherit;
   font-size: 40px;
   font-weight: 600;
   letter-spacing: -1.6px;
@@ -1982,7 +1986,7 @@ h2.section-title {
   gap: 8px;
 }
 .report-metric strong {
-  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-family: inherit;
   font-size: 35px;
   font-weight: 500;
   letter-spacing: -1.2px;
@@ -1991,18 +1995,18 @@ h2.section-title {
 }
 .report-metric small {
   font-size: 10px;
-  color: #727a92;
+  color: #7c7e80;
   line-height: 1.6;
 }
 .report-net {
-  background: var(--blue);
+  background: var(--accent);
   color: #fff;
   border-color: transparent;
   position: relative;
   overflow: hidden;
 }
 .report-net small {
-  color: #d1d5ff;
+  color: #e5e5e3;
 }
 .report-net::after {
   content: "";
@@ -2023,7 +2027,7 @@ h2.section-title {
   border-radius: 3px;
 }
 .report-income-key {
-  background: #5955df;
+  background: #38877a;
 }
 .report-expense-key {
   background: #ee9965;
@@ -2049,7 +2053,7 @@ h2.section-title {
 }
 .report-card h3 span {
   font-weight: 400;
-  color: #7a8199;
+  color: #858789;
   font-size: 11px;
 }
 .report-card-heading {
@@ -2074,7 +2078,7 @@ h2.section-title {
 .reports .report-caption {
   font-size: 11px;
   line-height: 1.7;
-  color: #727a92;
+  color: #7c7e80;
   margin: 0 0 14px;
 }
 .report-chart-scroll {
@@ -2086,20 +2090,20 @@ h2.section-title {
   min-width: 550px;
 }
 .report-gridline {
-  stroke: #eceef6;
+  stroke: #eeeeec;
   stroke-dasharray: 3 5;
 }
 .report-zero {
-  stroke: #aeb7cc;
+  stroke: #c7c8c8;
   stroke-dasharray: 4 4;
 }
 .report-axis {
-  fill: #707891;
+  fill: #7c7e80;
   font-family: inherit;
   font-size: 12px;
 }
 .report-month-selected {
-  fill: #efedff;
+  fill: #f0f0ee;
 }
 .report-month-background {
   fill: transparent;
@@ -2108,10 +2112,10 @@ h2.section-title {
   cursor: pointer;
 }
 .report-month-target:hover .report-month-background {
-  fill: #f6f5fd;
+  fill: #f7f7f5;
 }
 .report-month-target:focus {
-  outline: 2px solid #5955df;
+  outline: 2px solid #5c6267;
   outline-offset: -2px;
 }
 .report-donut svg {
@@ -2120,8 +2124,8 @@ h2.section-title {
   margin: 10px auto;
 }
 .report-donut-total {
-  fill: #30364e;
-  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  fill: #4a4c4e;
+  font-family: inherit;
   font-size: 24px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -2138,7 +2142,7 @@ h2.section-title {
   align-items: center;
   gap: 8px;
   padding: 9px 0;
-  border-bottom: 1px solid #eff0f6;
+  border-bottom: 1px solid #eeeeec;
   font-size: 10px;
   flex-wrap: wrap;
 }
@@ -2150,12 +2154,12 @@ h2.section-title {
   font-weight: 600;
 }
 .report-stock {
-  background: linear-gradient(155deg, #f5fcfa, #fff);
+  background: linear-gradient(155deg, #f8f8f6, #fff);
 }
 .report-stock > strong {
   display: block;
   margin: 20px 0 12px;
-  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-family: inherit;
   font-size: 35px;
   font-weight: 500;
   letter-spacing: -1.2px;
@@ -2171,7 +2175,7 @@ h2.section-title {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid #e4eeeb;
+  border-bottom: 1px solid #dededb;
   font-size: 11px;
 }
 .report-stock a {
@@ -2184,12 +2188,12 @@ h2.section-title {
 .reports .report-footnote {
   font-size: 10px;
   line-height: 1.7;
-  color: #727a92;
+  color: #7c7e80;
   margin: 16px 0 0;
 }
 #report-status:not(:empty) {
-  background: #eeedfb;
-  border: 1px solid #dedcf5;
+  background: #f1f1ef;
+  border: 1px solid #e4e4e2;
   border-radius: 10px;
   padding: 14px 18px;
   margin-bottom: 20px;
@@ -2202,7 +2206,7 @@ h2.section-title {
 }
 .report-data {
   margin-top: 20px;
-  border: 1px solid #e2e5f0;
+  border: 1px solid #e6e6e4;
   border-radius: 12px;
   background: #fff;
   overflow: hidden;

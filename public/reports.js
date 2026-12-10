@@ -2,14 +2,14 @@ const MONTHS = Array.from({ length: 12 }, (_, index) =>
   new Date(2026, index, 1).toLocaleString("en-US", { month: "long" }),
 );
 const COLORS = [
-  "#5955df",
-  "#ee9965",
-  "#27a69a",
-  "#cc69a0",
-  "#91a7eb",
-  "#c8ac46",
-  "#739577",
-  "#9c79b5",
+  "#4c4f52",
+  "#626568",
+  "#777a7d",
+  "#8c8f92",
+  "#a1a3a5",
+  "#5a5d60",
+  "#707376",
+  "#b6b8ba",
 ];
 const NS = "http://www.w3.org/2000/svg";
 
@@ -118,7 +118,7 @@ export function createReports({ api, money }) {
         }),
       );
       for (const [key, offset, color] of [
-        ["income", 0, "#5955df"],
+        ["income", 0, "#38877a"],
         ["expenses", 18, "#ee9965"],
       ]) {
         const height = (row[key] / maximum) * 192;
@@ -245,7 +245,7 @@ export function createReports({ api, money }) {
         cy: 112,
         r: 78,
         fill: "none",
-        stroke: "#eeeff7",
+        stroke: "#dededb",
         "stroke-width": 28,
       }),
     );
@@ -317,7 +317,7 @@ export function createReports({ api, money }) {
     const statuses = [
       ["Healthy · above threshold", items - lowStock - outOfStock, "#27a69a"],
       ["Low · at or below threshold", lowStock, "#ee9965"],
-      ["Out of stock", outOfStock, "#cc69a0"],
+      ["Out of stock", outOfStock, "#bf5d59"],
     ];
     const meter = chart(
       280,
@@ -326,7 +326,7 @@ export function createReports({ api, money }) {
     );
     let x = 0;
     meter.append(
-      svgElement("rect", { width: 280, height: 16, rx: 5, fill: "#eeeff7" }),
+      svgElement("rect", { width: 280, height: 16, rx: 5, fill: "#dededb" }),
     );
     $("report-stock-list").replaceChildren();
     for (const [label, count, color] of statuses) {
