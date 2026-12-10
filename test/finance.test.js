@@ -160,7 +160,7 @@ test("CRUD, filtering, exact-cent totals, HTML serving, and restart persistence"
     );
     for (const file of ["/app.js", "/styles.css"])
       assert.equal((await fetch(app.url + file)).status, 200);
-    const partials = [
+    const sections = [
       "navigation",
       "topbar",
       "auth",
@@ -171,18 +171,18 @@ test("CRUD, filtering, exact-cent totals, HTML serving, and restart persistence"
       "inventory",
       "dialogs",
     ];
-    for (const partial of partials)
+    for (const section of sections)
       assert.equal(
-        (await fetch(`${app.url}/partials/${partial}.html`)).status,
+        (await fetch(`${app.url}/sections/${section}.html`)).status,
         200,
       );
-    const navigation = await fetch(app.url + "/partials/navigation.html");
+    const navigation = await fetch(app.url + "/sections/navigation.html");
     const navigationMarkup = await navigation.text();
     assert.ok(
       navigationMarkup.indexOf('href="#finance-section"') <
         navigationMarkup.indexOf('href="#reports-section"'),
     );
-    const overview = await fetch(app.url + "/partials/overview.html");
+    const overview = await fetch(app.url + "/sections/overview.html");
     const overviewMarkup = await overview.text();
     assert.equal((overviewMarkup.match(/<article(?:\s|>)/g) || []).length, 3);
     assert.match(overviewMarkup, /<h2[^>]*>Overview<\/h2>/);

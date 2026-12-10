@@ -6,7 +6,7 @@ import { createApp } from "../server/index.js";
 import { setupPasswordVisibility } from "../public/password-visibility.js";
 
 const markup = readFileSync(
-  new URL("../public/partials/auth.html", import.meta.url),
+  new URL("../public/sections/auth.html", import.meta.url),
   "utf8",
 );
 

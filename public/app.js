@@ -3,7 +3,7 @@ import { createReports } from "./reports.js";
 import { setupPasswordVisibility } from "./password-visibility.js";
 import { setupScrollAwareNavigation } from "./section-nav.js";
 
-const partials = [
+const sections = [
   ["navigation-root", "navigation"],
   ["topbar-root", "topbar"],
   ["auth-layout", "auth"],
@@ -15,12 +15,13 @@ const partials = [
   ["dialogs-root", "dialogs"],
 ];
 
+// Load section markup before wiring features that query its elements.
 await Promise.all(
-  partials.map(async ([rootId, name]) => {
+  sections.map(async ([rootId, name]) => {
     const root = document.getElementById(rootId);
     if (!root) throw new Error(`Missing page section root: ${rootId}`);
 
-    const response = await fetch(`/partials/${name}.html`);
+    const response = await fetch(`/sections/${name}.html`);
     if (!response.ok) throw new Error(`Unable to load the ${name} section.`);
     root.innerHTML = await response.text();
   }),

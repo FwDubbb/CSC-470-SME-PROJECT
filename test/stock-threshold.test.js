@@ -180,7 +180,7 @@ test("served inventory page includes the customizable low-stock field", async ()
   const app = await start(file);
   try {
     const port = app.server.address().port;
-    const response = await fetch(`http://127.0.0.1:${port}/partials/inventory.html`);
+    const response = await fetch(`http://127.0.0.1:${port}/sections/inventory.html`);
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, /<label for="item-threshold">Low stock threshold \(units\)<\/label>/);
