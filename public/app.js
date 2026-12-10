@@ -1,6 +1,7 @@
 import { createInventory } from "./inventory.js";
 import { createReports } from "./reports.js";
 import { setupPasswordVisibility } from "./password-visibility.js";
+import { createFlashMessage } from "./flash-message.js";
 import { setupScrollAwareNavigation } from "./section-nav.js";
 
 const sections = [
@@ -28,6 +29,7 @@ await Promise.all(
 );
 
 const updateSectionNavigation = setupScrollAwareNavigation(document, window);
+
 const $ = (id) => document.getElementById(id);
 const resetPasswordVisibility = setupPasswordVisibility(document);
 const form = $("transaction-form");
@@ -49,10 +51,7 @@ let csrfToken = null,
   total = 0,
   authenticated = false,
   signupMode = false;
-function message(text, error = false) {
-  $("message").textContent = text;
-  $("message").className = error ? "error" : "";
-}
+const message = createFlashMessage($("message"));
 async function api(path, options = {}) {
   const generation = authGeneration;
   const response = await fetch(path, {

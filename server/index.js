@@ -25,6 +25,7 @@ const files = {
   "/app.js": ["app.js", "text/javascript"],
   "/password-visibility.js": ["password-visibility.js", "text/javascript"],
   "/inventory.js": ["inventory.js", "text/javascript"],
+  "/flash-message.js": ["flash-message.js", "text/javascript"],
   "/reports.js": ["reports.js", "text/javascript"],
   "/section-nav.js": ["section-nav.js", "text/javascript"],
   "/styles.css": ["styles.css", "text/css"],
