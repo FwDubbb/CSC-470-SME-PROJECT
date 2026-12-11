@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760" role="img" aria-labelledby="title desc">
+  <title id="title">Tallyroom dashboard wireframe</title>
+  <desc id="desc">Low fidelity wireframe showing navigation, financial summary, recent transactions, and transaction entry.</desc>
+  <style>text{font-family:Arial,sans-serif;fill:#333;font-size:16px}.heading{font-size:23px;font-weight:bold}.small{font-size:13px;fill:#666}rect,line{stroke:#777;stroke-width:1.5;fill:white}.shade{fill:#f2f2f2}.label{font-weight:bold}</style>
+  <rect width="1100" height="760" class="shade"/>
+  <text x="28" y="36" class="heading">Tallyroom / Dashboard wireframe</text>
+  <text x="28" y="60" class="small">Dashboard layout and transaction workflow. Placeholder values only.</text>
+  <rect x="25" y="85" width="180" height="640"/>
+  <text x="45" y="125" class="heading">tallyroom</text>
+  <rect x="40" y="155" width="150" height="42" class="shade"/>
+  <text x="55" y="182">Overview</text><text x="55" y="235">Reports</text>
+  <text x="55" y="285">Transactions</text><text x="55" y="335">Inventory</text>
+  <text x="45" y="690" class="small">Account / Sign out</text>
+  <rect x="225" y="85" width="850" height="65"/>
+  <text x="245" y="125" class="heading">Your business workspace</text><text x="915" y="123">[ Account ]</text>
+  <text x="235" y="185" class="heading">Overview</text>
+  <rect x="225" y="205" width="270" height="95"/><rect x="515" y="205" width="270" height="95"/><rect x="805" y="205" width="270" height="95"/>
+  <text x="245" y="235">Net balance</text><text x="245" y="275" class="heading">$ --.--</text>
+  <text x="535" y="235">Money in</text><text x="535" y="275" class="heading">$ --.--</text>
+  <text x="825" y="235">Money out</text><text x="825" y="275" class="heading">$ --.--</text>
+  <rect x="225" y="320" width="850" height="190"/>
+  <text x="245" y="352" class="label">Recent transactions</text>
+  <line x1="245" y1="367" x2="1055" y2="367"/>
+  <text x="245" y="393">Date / Description</text><text x="590" y="393">Category</text><text x="790" y="393">Type</text><text x="960" y="393">Amount</text>
+  <line x1="245" y1="408" x2="1055" y2="408"/>
+  <text x="245" y="436" class="small">YYYY-MM-DD / Sample transaction</text><text x="590" y="436" class="small">Category</text><text x="790" y="436" class="small">Income</text><text x="960" y="436" class="small">$ --.--</text>
+  <line x1="245" y1="453" x2="1055" y2="453"/><text x="245" y="482" class="small">Additional recent records appear here</text>
+  <rect x="225" y="530" width="350" height="195"/><text x="245" y="560" class="label">Record a transaction</text>
+  <text x="245" y="590">( ) Income   ( ) Expense   ( ) Sale</text>
+  <rect x="245" y="605" width="145" height="35"/><text x="255" y="628" class="small">Amount</text>
+  <rect x="405" y="605" width="150" height="35"/><text x="415" y="628" class="small">Date / Category</text>
+  <rect x="245" y="662" width="310" height="40" class="shade"/><text x="340" y="688">Save transaction</text>
+  <rect x="595" y="530" width="480" height="195"/><text x="615" y="560" class="label">Transaction history</text>
+  <text x="615" y="592" class="small">Search / Filter by type, category, date</text>
+  <line x1="615" y1="610" x2="1055" y2="610"/><text x="615" y="639" class="small">Matching records / Edit / Delete</text>
+  <rect x="885" y="662" width="170" height="40" class="shade"/><text x="925" y="688">Export CSV</text>
+</svg>

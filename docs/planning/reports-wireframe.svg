@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="820" viewBox="0 0 1100 820" role="img" aria-labelledby="title desc">
+  <title id="title">Tallyroom reports wireframe</title>
+  <desc id="desc">Low fidelity wireframe showing monthly metrics, income and expense bars, expense donut, cumulative cash flow, and monthly table.</desc>
+  <style>text{font-family:Arial,sans-serif;fill:#333;font-size:16px}.heading{font-size:23px;font-weight:bold}.small{font-size:13px;fill:#666}rect,line,circle,polyline{stroke:#777;stroke-width:1.5;fill:white}.shade{fill:#eee}.dark{fill:#999}.label{font-weight:bold}</style>
+  <rect width="1100" height="820" class="shade"/>
+  <text x="28" y="36" class="heading">Tallyroom / Reports wireframe</text>
+  <text x="28" y="60" class="small">Monthly reporting layout and chart concepts. Chart values are illustrative.</text>
+  <rect x="25" y="85" width="180" height="705"/><text x="45" y="125" class="heading">tallyroom</text>
+  <text x="55" y="180">Overview</text><rect x="40" y="205" width="150" height="42" class="shade"/><text x="55" y="232">Reports</text>
+  <text x="55" y="285">Transactions</text><text x="55" y="335">Inventory</text>
+  <text x="45" y="755" class="small">Account / Sign out</text>
+  <text x="230" y="120" class="heading">Monthly reports</text>
+  <rect x="745" y="90" width="155" height="40"/><text x="760" y="116">Month [select]</text>
+  <rect x="920" y="90" width="155" height="40"/><text x="935" y="116">Year [select]</text>
+  <rect x="225" y="150" width="200" height="85"/><rect x="440" y="150" width="200" height="85"/><rect x="655" y="150" width="200" height="85"/><rect x="870" y="150" width="205" height="85"/>
+  <text x="240" y="180">Net cash flow</text><text x="240" y="215" class="heading">$ --.--</text>
+  <text x="455" y="180">Money in</text><text x="455" y="215" class="heading">$ --.--</text>
+  <text x="670" y="180">Money out</text><text x="670" y="215" class="heading">$ --.--</text>
+  <text x="885" y="180">Income retained</text><text x="885" y="215" class="heading">-- %</text>
+  <rect x="225" y="255" width="555" height="245"/><text x="245" y="285" class="label">Income vs. expenses / All 12 months</text>
+  <line x1="260" y1="310" x2="260" y2="445"/><line x1="260" y1="445" x2="755" y2="445"/>
+  <path d="M285 445v-90h18v90 M308 445v-55h18v55 M365 445v-120h18v120 M388 445v-80h18v80 M445 445v-75h18v75 M468 445v-65h18v65 M525 445v-105h18v105 M548 445v-70h18v70 M605 445v-125h18v125 M628 445v-95h18v95 M685 445v-100h18v100 M708 445v-60h18v60" fill="#ccc" stroke="#777"/>
+  <text x="280" y="468" class="small">Jan</text><text x="360" y="468" class="small">Feb</text><text x="440" y="468" class="small">Mar</text><text x="520" y="468" class="small">Apr</text><text x="600" y="468" class="small">May</text><text x="690" y="468" class="small">...</text>
+  <rect x="800" y="255" width="275" height="245"/><text x="820" y="285" class="label">Expense breakdown</text>
+  <circle cx="890" cy="365" r="52" class="shade"/><path d="M890 313 A52 52 0 0 1 942 365 L890 365 Z" fill="#999" stroke="#777"/><circle cx="890" cy="365" r="30"/>
+  <text x="820" y="450" class="small">Rent / Supplies / Utilities</text><text x="820" y="475" class="small">Category amounts + percentages</text>
+  <rect x="225" y="520" width="555" height="175"/><text x="245" y="550" class="label">Cumulative net cash flow</text>
+  <line x1="260" y1="570" x2="260" y2="665"/><line x1="260" y1="665" x2="755" y2="665"/>
+  <polyline points="270,650 350,625 430,635 510,605 590,590 670,580 750,565" style="fill:none;stroke-width:3"/>
+  <rect x="800" y="520" width="275" height="175"/><text x="820" y="550" class="label">Current stock status</text>
+  <rect x="820" y="575" width="230" height="20" class="shade"/><rect x="820" y="575" width="145" height="20" class="dark"/>
+  <text x="820" y="625" class="small">Healthy / Low / Out of stock</text><text x="820" y="655" class="small">Potential sales value: $ --.--</text>
+  <rect x="225" y="715" width="850" height="75"/><text x="245" y="742" class="label">View monthly numbers [expand]</text>
+  <text x="245" y="772" class="small">Month               Income               Expenses               Net cash flow               Records</text>
+</svg>
